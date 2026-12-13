@@ -1,5 +1,5 @@
 ---
-title: VRCX-jirai Edition
+title: VRCX-jirai · Community Edition
 kind: Personal
 tags: Electron, SQLite, Social Analytics, VRChat
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
@@ -10,16 +10,17 @@ facts:
   Category: Personal
   Stack: Electron, SQLite
   Based on: VRCX (VRChat)
+  Users: 1000+
 links:
   - [GitHub](https://github.com/FuLuTang/VRCX-jirai)
 gallery:
   - ![VRCX-jirai interface](vrcx_jirai_preview.png)
-summary: Enhanced VRCX with relationship tracking, co-presence analysis, and Git-style bio diffs.
+summary: Community-modified version of VRCX (a VRChat companion app) with 1000+ users: relationship tracking, co-presence analysis and Git-style bio diffs.
 cover:
   - vrcx_jirai_preview.png
 ---
 
-VRCX-jirai is a modified branch of the popular VRChat assistant VRCX, specifically designed to enhance social data visualization and relationship tracking. It aims to provide deep insights into co-presence history and social dynamics within the VRChat community.
+VRCX-jirai is a community-modified version of VRCX, the popular VRChat companion app, used by 1000+ people. It adds better social data visualization and relationship tracking, such as the history of two friends being in the same room and changes in friends' bios.
 
 ## Key Features
 

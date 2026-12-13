@@ -1,28 +1,32 @@
 ---
 title: 2D RPG Game
-kind: School
-tags: C++, SDL2, Game Engine
+kind: School · pair project · BUT1
+tags: C++, SDL2, Game logic
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 6
   xr: 2
 facts:
-  Category: School
-  Stack: C++, SDL2, Game Engine
+  Category: School (pair project, BUT1 semester 1)
+  Stack: C++, SDL2, SDL_image
+  Period: October 2024 – January 2025
 gallery:
   - ![Gameplay](2DGame_gameing.webp)
   - ![Game Over Screen](2DGame_gameover.webp)
   - ![Code Snippet](2DGame_code.webp)
-summary: C++/SDL2 game engine with rendering, enemy logic, and dynamic camera.
+summary: As a pair, we wrote all the game logic of a 2D pixel-art adventure game in C++, on top of a small SDL2 base provided by the teacher.
 cover:
   - 2DGame_gameing.webp
   - 2DGame_gameover.webp
   - 2DGame_code.webp
 ---
 
-This is a 2D pixel art game, developed in C++. It uses SDL2 and SDL_image as base libraries for the game engine. This project was realized alone. The map and characters are managed using a position dictionary and a sprite image table. I implemented character animations, enemy logic, defeat and victory conditions, as well as a dynamic camera that automatically follows the player. This project allowed me to understand the basics of graphic rendering, the logic of a simple game engine, and develop my skills in game logic programming.
+First-semester BUT1 project, done in a pair. The teacher provided a small base that wraps the SDL2 window, images and keyboard events; we wrote the game itself in C++ on top of it.
 
-## Key Features
+## What we wrote
 
-- Custom Rendering Engine with SDL2.
-- Enemy AI with state machines.
-- Dynamic Camera System.
+- Loading levels and the item dictionary from text files; a tile map with walkable and blocked cells.
+- Character movement, walking animation and collision detection.
+- Enemies (skeleton, ghost) that move on their own, with adjustable speed and movement mode, beyond what the assignment asked.
+- Picking up items: you win when everything is collected and lose if an enemy touches you.
+
+This project was my first contact with a game loop, sprite animation and collision checks, and it taught me to organise a C++ program into several classes.

@@ -4,7 +4,7 @@ kind: 个人项目 · 已上架扩展
 tags: Thunderbird, JavaScript, AI Integration, AI Agent
 facts:
   分类: 个人
-  技术栈: Thunderbird, JavaScript, AI Integration
+  技术栈: JavaScript, Thunderbird WebExtension API, OpenAI 兼容接口
   状态: 已以 “AI Chatting Mail Summarizer” 之名发布至 Thunderbird 扩展商店
 links:
   - [GitHub](https://github.com/FuLuTang/tb-ai-summary)
@@ -13,18 +13,24 @@ gallery:
   - ![Main Interface](tb-ai-summary_main.png)
   - ![Briefing Feature](tb-ai-summary_briefing.png)
   - ![Settings Page](tb-ai-summary_setting.png)
-summary: 已上架 Thunderbird 官方扩展商店（“AI Chatting Mail Summarizer”）的 AI Agent 插件：邮件摘要、未读简报与对话。
+summary: 已上架 Thunderbird 官方扩展商店的邮件 AI 摘要插件：单封摘要、紧急度评分、批量处理和简报；开发版加入了自己写的 ReAct 邮件助手。
 points:
-  - 自研 ReAct Agent 循环，高 / 中 / 低三档模型分工
-  - 限流批量摘要、紧急度评分、每日简报
+  - 已上架商店：摘要、1–10 紧急度评分、限速批量处理、简报
+  - 开发版：自研 ReAct 邮件助手，高 / 中 / 低三档模型分工
 ---
 
-此 Thunderbird 扩展利用 WebExtension API 和高级异步 JavaScript，将本地大语言模型直接集成到邮件客户端中（使用LLM API如OpenAI、Ollama等）。架构采用模块化后端处理 AI 请求，并配备响应式前端以实现实时用户交互。
+这是一个 Thunderbird 邮件客户端的 AI 扩展。它用 Thunderbird WebExtension API 读取邮件，后台脚本调用兼容 OpenAI 格式的聊天接口生成摘要，结果缓存在本地；接口地址和模型都可以自己填。
 
-值得一提的是，该项目采用“Vibe Coding”方法构建，实现了极速迭代与部署——仅用约 8 小时开发时间便发布了第一个可用版本。
+2025 年 12 月初开始开发，大约一周后提交到官方商店。开发中大量使用 AI 编程助手，并在仓库里维护了给 AI 看的开发文档。
 
-## 主要功能
+## 商店版功能
 
-- 基于上下文的单封邮件 AI 对话。
-- 支持 Ollama（本地）和 OpenAI（云端）。
-- 未读邮件简报与智能分类。
+- 对单封邮件生成摘要、关键词和 1–10 的紧急度评分（附理由）。
+- 限速批量处理最近的邮件（令牌桶限速 + 并发池）。
+- 根据高紧急度的摘要，一键生成简报。
+- 界面支持中、英、法、日四种语言。
+
+## 开发版：ReAct 邮件助手
+
+- 自己写的 ReAct 循环，没有用现成框架：高档模型负责规划和每 3 步复盘，中档负责推理和最终回答，低档负责解析工具参数。
+- 工具包括搜索邮件、查看标签和对话串。这部分在 GitHub 主线上，还没有包含在商店版本里。

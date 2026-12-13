@@ -1,21 +1,25 @@
 ---
 title: Jeu Vidéo RPG 2D
-kind: Scolaire
-tags: C++, SDL2, Game Engine
+kind: Scolaire · binôme · BUT1
+tags: C++, SDL2, Logique de jeu
 facts:
-  Catégorie: Scolaire
-  Technologies: C++, SDL2, Game Engine
+  Catégorie: Scolaire (binôme, BUT1 semestre 1)
+  Technologies: C++, SDL2, SDL_image
+  Période: octobre 2024 – janvier 2025
 gallery:
   - ![Gameplay](2DGame_gameing.webp)
   - ![Game Over Screen](2DGame_gameover.webp)
   - ![Code Snippet](2DGame_code.webp)
-summary: Développement autonome d'un RPG 2D en C++/SDL2 (moteur, logique, caméra).
+summary: En binôme, toute la logique d'un jeu d'aventure 2D en pixel art, écrite en C++ sur une petite base SDL2 fournie par l'enseignant.
 ---
 
-Il s'agit d'un jeu 2D en style pixel art, développé en C++. Il utilise SDL2 et SDL_image comme bibliothèques de base pour le moteur du jeu. Ce projet a été réalisé seul. La carte et les personnages sont gérés à l'aide d'un dictionnaire de positions et d'une table d’image de sprites. J'ai implémenté les animations des personnages, la logique des ennemis, les conditions de défaite et de victoire, ainsi qu'une caméra dynamique qui suit automatiquement le joueur. Ce projet m’a permis de comprendre les bases du rendu graphique, la logique d’un moteur de jeu simple, et de développer mes compétences en programmation de la logique de jeu.
+Projet du premier semestre de BUT1, en binôme. L'enseignant fournissait une petite base qui gère la fenêtre, les images et le clavier avec SDL2 ; nous avons écrit le jeu en C++ par-dessus.
 
-## Fonctionnalités Clés
+## Ce que nous avons écrit
 
-- Moteur de rendu personnalisé avec SDL2.
-- IA ennemie avec machines à états.
-- Système de caméra dynamique.
+- Lecture des niveaux et du dictionnaire d'objets depuis des fichiers texte ; carte en tuiles, cases libres ou bloquées.
+- Déplacement du personnage, animation de marche et collisions.
+- Ennemis (squelette, fantôme) qui bougent seuls, avec une vitesse et un mode de déplacement réglables, en plus de ce que demandait le sujet.
+- Ramassage d'objets : on gagne quand tout est ramassé, on perd si on touche un ennemi.
+
+Ce projet m'a fait découvrir la boucle de jeu, l'animation de sprites et la détection de collisions, et m'a appris à organiser un programme C++ en plusieurs classes.

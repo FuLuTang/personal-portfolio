@@ -3,32 +3,42 @@ title: NEON-UNO
 kind: School · Team project
 tags: Vue 3, Node.js, Socket.io, AI Bots
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
-  all: 3
+  all: 4
   fullstack: 1
   xr: 3
   ai: 5
 facts:
   Category: School (team project)
-  Stack: Vue 3, Node.js, Socket.io
-  Players: Two teams, QR-code join, AI bots
+  Stack: Vue 3, Vite, Node.js, Express, Socket.io
+  Players: Phones as controllers, big screen as the arena, two teams at once
 links:
   - [GitHub](https://github.com/yassine9-1/neon_uno)
 gallery:
-  - ![NEON-UNO game interface](neon_uno_preview.png)
-summary: Players join by QR code and play simultaneously in two teams on a projector main screen, with AI bots at several difficulty levels.
-points:
-  - Top committer: 11 merged PRs (Vue 3 migration, lobby, AI players)
-  - AI tiers: random, heuristic, 2-step lookahead
+  - ![Rainbow particle burst on a +4 card](neon_uno_burst.webp)
+  - ![Floating score after a card is played](neon_uno_score.webp)
+  - ![Lobby with QR code and teams](neon_uno_lobby.webp)
+  - ![Blue team wins](neon_uno_victory.webp)
 cover:
-  - neon_uno_preview.png
+  - neon_uno_burst.webp
+  - neon_uno_score.webp
+  - neon_uno_lobby.webp
+summary: A local multiplayer UNO on a shared big screen: players join with their phones by QR code, two teams play all at once, with AI players of several strengths.
+points:
+  - 11 merged PRs: move to Vue 3 + Vite, lobby and teams, AI players
+  - AI tiers: same colour first, heuristic, 2-step lookahead
 ---
 
-NEON-UNO is a massive multiplayer colocalized card game inspired by the classic UNO. Designed for social gatherings, it uses a large screen (projector or monitor) as the common game arena while players use their own smartphones as individual controllers.
+A local multiplayer game inspired by UNO. A projector or big screen is the shared arena, and each player uses their own phone as a controller: scan a QR code, get placed in the blue or pink team, and everyone plays at the same time. The first valid card scores; the first team to 100 points wins.
 
-## Key Features
+## Highlights
 
-- Main screen on a projector; everyone plays simultaneously in two teams, with AI bots at several difficulty levels.
-- Colocalized experience: scan a QR code to join, with real-time interaction powered by Socket.io.
-- Neon aesthetics: blue and pink team themes, floating score feedback and particle effects.
-- Scoring system with non-linear multipliers based on hand count, color variety and consecutive streaks.
-- Interactive mechanics: shake-to-draw (accelerometer), team freezing effects and random "Virus" events.
+- Shake your phone to draw; random "virus" events must be cured by shaking within 5 seconds, or you draw 2 cards.
+- Playing Skip / Reverse freezes the whole opposing team for a few seconds.
+- Scoring combines hand size, colour variety in the hand, a penalty for playing the same colour in a row, game length and number of players.
+- The lobby can balance the teams and add up to 5 AI players.
+
+## My part
+
+- 11 merged PRs in the team project (5 of them were assigned to the Copilot coding agent, then reviewed and merged by me).
+- Led the move of the front end to Vue 3 + Vite; built the lobby and team assignment, the start screen, card animations and card art.
+- Wrote the AI players: same colour first, a heuristic based on card priority, and a strongest tier that looks two moves ahead and picks the card with the best points per second.

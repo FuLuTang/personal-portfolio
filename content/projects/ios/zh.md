@@ -1,24 +1,31 @@
 ---
-title: FourQuadrants 四象限任务管理 (iOS)
-kind: 个人项目
-tags: SwiftUI, iOS, Productivity
+title: 项限 / 4Quadrants 四象限任务管理 (iOS)
+kind: 个人项目 · 已上架 App Store
+tags: SwiftUI, SwiftData, iOS, Microsoft Graph
 facts:
   分类: 个人
-  技术栈: SwiftUI, iOS
-  状态: 计划发布 AppStore
+  技术栈: SwiftUI, SwiftData, WidgetKit, Microsoft Graph
+  状态: 已上架 App Store（早期公测版）
 links:
   - [GitHub](https://github.com/FuLuTang/FourQuadrants)
+  - [App Store](https://apps.apple.com/app/id6758995394)
 gallery:
   - ![Task app showing the four urgency and importance categories](task_ios_4categories.webp)
   - ![Task app ranking view](task_ios_classement.webp)
   - ![SwiftUI source code of the task app](task_ios_code.webp)
-summary: 使用 SwiftUI 开发的任务管理工具（紧急/重要分类）。
+summary: 基于艾森豪威尔矩阵的任务管理 App，已上架 App Store；SwiftUI + SwiftData，带小组件和灵动岛，开发版已能和 Microsoft To Do 双向同步。
 ---
 
-这是一款任务管理软件。它根据紧急程度和重要性将任务分为 4 类，从而更高效地执行任务。该软件完全由我使用 Apple 的 SwiftUI 开发。该项目增强了我在用户界面 (UI) 设计、前端开发和数据结构设计方面的技能。计划在 AppStore 上发布。
+一款按「重要 × 紧急」把任务分进四个象限的任务管理 App，全部由我用 SwiftUI 独立开发，已上架 App Store（iPhone / iPad，中英双语）。
 
-## 应用概览
+## 功能
 
-- 任务分类逻辑。
-- 现代化 SwiftUI 界面。
-- 本地数据持久化。
+- 按重要度和截止日期自动分到四个象限；把任务拖到别的象限，会自动调整它的重要度和紧急阈值。
+- 四象限总览、列表、24 小时每日时间线（长按拖出任务块，按 30 分钟吸附）。
+- 主屏小组件（可以直接在小组件上完成任务），以及锁屏 / 灵动岛的实时活动。
+- 数据用 SwiftData 存在本地，通过 App Group 共享给小组件。
+
+## 开发版（仓库主线，还没发布到商店）
+
+- **与 Microsoft To Do 双向同步**：用 MSAL 登录微软账号，通过 Graph 的 delta 接口增量拉取；本地改动先进离线队列，只发送改动的字段，用 ETag 处理冲突，不认识的字段原样保留。
+- macOS 桌面版，带可以浮在桌面上的待办便笺。

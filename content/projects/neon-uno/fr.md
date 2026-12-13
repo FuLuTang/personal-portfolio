@@ -4,24 +4,36 @@ kind: Scolaire · Projet en équipe
 tags: Vue 3, Node.js, Socket.io, AI Bots
 facts:
   Catégorie: Scolaire (projet en équipe)
-  Technologies: Vue 3, Node.js, Socket.io
-  Joueurs: Deux équipes, accès par QR code, bots IA
+  Technologies: Vue 3, Vite, Node.js, Express, Socket.io
+  Joueurs: Téléphone comme manette, grand écran comme arène, deux équipes en même temps
 links:
   - [GitHub](https://github.com/yassine9-1/neon_uno)
 gallery:
-  - ![NEON-UNO game interface](neon_uno_preview.png)
-summary: Les joueurs rejoignent par QR code et jouent simultanément en deux équipes sur un écran projeté, avec des bots IA de plusieurs niveaux.
+  - ![Explosion de particules sur un +4](neon_uno_burst.webp)
+  - ![Score flottant après une carte jouée](neon_uno_score.webp)
+  - ![Lobby : QR code et équipes](neon_uno_lobby.webp)
+  - ![Victoire de l'équipe bleue](neon_uno_victory.webp)
+cover:
+  - neon_uno_burst.webp
+  - neon_uno_score.webp
+  - neon_uno_lobby.webp
+summary: Un UNO multijoueur sur grand écran : on rejoint avec son téléphone par QR code, deux équipes jouent toutes en même temps, avec des IA de plusieurs niveaux.
 points:
-  - 11 PR fusionnées (migration Vue 3, lobby, joueurs IA)
-  - IA : aléatoire, heuristique, anticipation à 2 coups
+  - 11 PR fusionnées : passage à Vue 3 + Vite, lobby et équipes, joueurs IA
+  - IA : même couleur d'abord, heuristique, anticipation à 2 coups
 ---
 
-NEON-UNO est un jeu de cartes multijoueur colocalisé inspiré du UNO classique. Conçu pour les rassemblements, il utilise un grand écran (projecteur ou moniteur) comme arène commune, tandis que les joueurs utilisent leur smartphone comme manette.
+Un jeu multijoueur en présentiel inspiré du UNO. Le projecteur ou un grand écran sert d'arène commune, et chaque joueur utilise son téléphone comme manette : on scanne un QR code, on est placé dans l'équipe bleue ou rose, et tout le monde joue en même temps. Le premier à poser une carte valide marque des points ; la première équipe à 100 points gagne.
 
-## Fonctionnalités Clés
+## Points forts
 
-- Écran principal projeté ; tous les joueurs jouent simultanément en deux équipes, avec des bots IA de plusieurs niveaux de difficulté.
-- Expérience colocalisée : rejoindre en scannant un QR code, interaction en temps réel via Socket.io.
-- Esthétique néon : thèmes d'équipe bleu et rose, retours de score flottants et effets de particules.
-- Système de score à multiplicateurs non linéaires (nombre de cartes, variété des couleurs, séries consécutives).
-- Mécaniques interactives : secouer pour piocher (accéléromètre), gel d'équipe et événements « Virus » aléatoires.
+- On secoue le téléphone pour piocher ; un « virus » apparaît au hasard et il faut secouer le téléphone en 5 secondes pour guérir, sinon on pioche 2 cartes.
+- Un Skip ou un Reverse gèle toute l'équipe adverse pendant quelques secondes.
+- Le score tient compte du nombre de cartes en main, de la variété des couleurs, d'une pénalité pour la même couleur jouée à la suite, de la durée de la partie et du nombre de joueurs.
+- Dans le lobby, on peut équilibrer les équipes et ajouter jusqu'à 5 IA.
+
+## Ma partie
+
+- 11 PR fusionnées dans le projet d'équipe (dont 5 confiées à l'agent de code Copilot, que j'ai relues puis fusionnées).
+- J'ai mené le passage du front-end à Vue 3 + Vite, et fait le lobby avec les équipes, l'écran de départ, les animations des cartes et les visuels des cartes.
+- J'ai écrit les joueurs IA : même couleur d'abord, une heuristique par priorité de cartes, et le niveau le plus fort qui anticipe 2 coups et choisit la carte qui rapporte le plus de points par seconde.

@@ -1,19 +1,20 @@
 ---
-title: VRCX 优化版 - 地雷Edition
+title: VRCX 社区魔改版 · 地雷 Edition
 kind: 个人项目
 tags: Electron, SQLite, Social Analytics, VRChat
 facts:
   分类: 个人
   技术栈: Electron, SQLite
   基于: VRCX (VRChat)
+  用户: 1000+
 links:
   - [GitHub](https://github.com/FuLuTang/VRCX-jirai)
 gallery:
   - ![VRCX-jirai interface](vrcx_jirai_preview.png)
-summary: 面向“视奸”优化的 VRCX 魔改版，支持双人关系查询与简介差异追踪。
+summary: VRChat 辅助软件 VRCX 的社区魔改版，1000+ 用户；加强了社交关系追踪：双人关系查询、简介变动对比。
 ---
 
-VRCX-jirai 是著名 VRChat 辅助软件 VRCX 的魔改分支，专为增强社交数据可视化和关系追踪而设计。该版本旨在深入挖掘用户间的共存历史，并直观展示社交圈态势。
+VRCX-jirai 是 VRChat 辅助软件 VRCX 的社区魔改版，目前有 1000+ 用户。它在原版基础上加强了社交数据的可视化和关系追踪，比如查看两个好友在同一房间的历史、追踪好友简介的变化。
 
 ## 核心功能
 

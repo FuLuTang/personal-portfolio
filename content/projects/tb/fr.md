@@ -4,7 +4,7 @@ kind: Personnel · Module publié
 tags: Thunderbird, JavaScript, AI Integration, AI Agent
 facts:
   Catégorie: Personnel
-  Technologies: Thunderbird, JavaScript, AI Integration
+  Technologies: JavaScript, API WebExtension de Thunderbird, API compatible OpenAI
   Statut: Publié sur Thunderbird Add-ons sous le nom « AI Chatting Mail Summarizer »
 links:
   - [GitHub](https://github.com/FuLuTang/tb-ai-summary)
@@ -13,18 +13,24 @@ gallery:
   - ![Main Interface](tb-ai-summary_main.png)
   - ![Briefing Feature](tb-ai-summary_briefing.png)
   - ![Settings Page](tb-ai-summary_setting.png)
-summary: Extension agent IA pour Thunderbird, publiée sur Thunderbird Add-ons sous le nom « AI Chatting Mail Summarizer » : résumés, briefing des non-lus et chat.
+summary: Module IA de résumé d'e-mails publié sur le store officiel de Thunderbird : résumé, score d'urgence, traitement en lot et briefing. La version de développement ajoute un assistant ReAct que j'ai écrit.
 points:
-  - Boucle ReAct maison, 3 niveaux de modèles
-  - Résumés en lot limités en débit, urgence, briefing
+  - Version publiée : résumés, urgence de 1 à 10, traitement en lot limité en débit, briefing
+  - Version de dev : assistant ReAct maison, 3 niveaux de modèles
 ---
 
-Cette extension Thunderbird exploite l'API WebExtension et JavaScript asynchrone avancé pour intégrer des LLMs (par OpenAI ou les API des autres fournisseurs) directement dans le client de messagerie. L'architecture comprend un backend modulaire pour gérer les requêtes IA et un frontend réactif pour une interaction utilisateur en temps réel.
+Module IA pour le client mail Thunderbird. Il lit les e-mails avec l'API WebExtension de Thunderbird ; un script en arrière-plan appelle une API de chat compatible OpenAI pour faire les résumés, qui sont gardés en cache en local. L'adresse de l'API et le modèle sont configurables.
 
-Notamment, ce projet a été construit en utilisant la méthodologie "Vibe Coding", permettant une itération et un déploiement rapides : la première version fonctionnelle a été publiée en moins de 8 heures de développement.
+Développement commencé début décembre 2025, envoyé sur le store environ une semaine plus tard. J'ai beaucoup utilisé des assistants de code IA, avec une documentation pour l'IA tenue à jour dans le dépôt.
 
-## Fonctionnalités Clés
+## Fonctions de la version publiée
 
-- Chat IA contextuel pour les e-mails individuels.
-- Support pour Ollama (Local) et OpenAI (Cloud).
-- Briefing des e-mails non lus et catégorisation intelligente.
+- Résumé, mots-clés et score d'urgence de 1 à 10 (avec la raison) pour chaque e-mail.
+- Traitement en lot des e-mails récents, avec limite de débit et pool de requêtes.
+- Briefing généré à partir des résumés les plus urgents.
+- Interface en chinois, anglais, français et japonais.
+
+## Version de développement : assistant ReAct
+
+- Ma propre boucle ReAct, sans framework existant : le modèle « haut » planifie et fait un bilan toutes les 3 étapes, le modèle « moyen » raisonne et répond, le modèle « bas » prépare les paramètres des outils.
+- Outils : recherche d'e-mails, étiquettes, fils de discussion. Cette partie est sur la branche principale GitHub, pas encore dans la version du store.
