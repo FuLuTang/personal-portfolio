@@ -7,7 +7,11 @@ facts:
   Rôle: Responsable des agents IA d'enchères · principal développeur front-end
   Technologies: Python, FastAPI, Vue 3, Vite, SSE
   Code source: Hébergé sur le GitLab de l'université (non public)
-plate: Captures non publiées
+gallery:
+  - ![Échelle de score : contrat de l'IA face au meilleur résultat](bridge_analyse_ecart.webp)
+  - ![Survol d'une enchère : le raisonnement de l'agent](bridge_raisonnement.webp)
+  - ![Revoir le déroulé : les quatre agents enchérissent](bridge_deroule.webp)
+  - ![L'assistant répond avec des cartes de mains et de DDA](bridge_chat_cartes.webp)
 summary: J'ai transformé les enchères IA en système multi-agent (4 agents, un par joueur, et un orchestrateur), avec un protocole d'évaluation reproductible pour mesurer et optimiser. Je suis aussi le principal développeur du front-end.
 points:
   - 4 agents (un par joueur) et un orchestrateur, isolation de l'information testée
@@ -23,7 +27,12 @@ Projet de SAÉ en équipe de 9 étudiants, en sprints Scrum. L'application aide 
 - **Isolation de l'information** : seul l'orchestrateur voit les quatre mains. Chaque agent reçoit uniquement sa main, les enchères publiques et la situation. Un test le vérifie : si on change les mains des trois autres joueurs, la requête envoyée au modèle doit rester identique à l'octet près.
 - **Solution de secours** : une enchère illégale est renvoyée au modèle avec la raison, 2 fois au maximum ; sinon, le moteur de règles joue ce tour.
 - **Front-end** : affichage en direct (SSE) du raisonnement et des appels d'outils de chaque agent.
+
+![Revoir le déroulé : les quatre agents enchérissent](bridge_deroule.webp "Revoir le déroulé : les quatre agents de siège enchérissent à tour de rôle, avec une bulle qui montre le raisonnement du modèle.")
+
 - La même base d'agent sert aussi à l'assistant de discussion et à l'import d'une donne depuis une photo.
+
+![L'assistant répond avec des cartes de mains et de DDA](bridge_chat_cartes.webp "L'assistant de dialogue, construit sur la même base d'agent, répond avec les mains et le tableau DDA.")
 
 ## Mesure et optimisation
 
@@ -33,7 +42,11 @@ Projet de SAÉ en équipe de 9 étudiants, en sprints Scrum. L'application aide 
 - **Optimisation 2** : un outil pour « tester une enchère » a rendu le tout plus lent (59 % du temps) ; je l'ai retiré à l'optimisation 3.
 - **Comparaison finale** (15 donnes jouées deux fois) : écart moyen au résultat optimal égal au moteur de règles (5,53 contre 5,47 IMP), mais moins de grosses erreurs (10 IMP ou plus) : 7 sur 30, contre 10 pour le moteur de règles.
 
+![Échelle de score : contrat de l'IA face au meilleur résultat](bridge_analyse_ecart.webp "Chaque donne est comparée au meilleur résultat possible (analyse double mort) : ici l'IA s'arrête à 6♣ alors que 7SA était possible, à 13 IMP.")
+
 ## Front-end
 
 - Base front-end créée de zéro en Vue 3 + Vite ; je suis le principal développeur du front-end.
 - Saisie carte par carte, la dernière main se complète seule ; format JSON des donnes défini avec le backend, intégration front/back.
+
+![Survol d'une enchère : le raisonnement de l'agent](bridge_raisonnement.webp "En survolant une enchère, on voit pourquoi l'agent l'a choisie, selon le SEF 2024.")

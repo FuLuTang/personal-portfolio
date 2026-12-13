@@ -3,8 +3,8 @@ title: 2D RPG Game
 kind: School · pair project · BUT1
 tags: C++, SDL2, Game logic
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
-  all: 6
-  xr: 2
+  all: 9
+  xr: 3
 facts:
   Category: School (pair project, BUT1 semester 1)
   Stack: C++, SDL2, SDL_image
@@ -29,4 +29,8 @@ First-semester BUT1 project, done in a pair. The teacher provided a small base t
 - Enemies (skeleton, ghost) that move on their own, with adjustable speed and movement mode, beyond what the assignment asked.
 - Picking up items: you win when everything is collected and lose if an enemy touches you.
 
+![Gameplay](2DGame_gameing.webp "Gameplay: a tile-map room with coins, a skeleton and a ghost") ![Game over screen](2DGame_gameover.webp "Game over screen after an enemy touches the player")
+
 This project was my first contact with a game loop, sprite animation and collision checks, and it taught me to organise a C++ program into several classes.
+
+![BRAVO screen and C++ code](2DGame_code.webp "The BRAVO screen when the level is cleared, next to the C++ source and console output in the editor")

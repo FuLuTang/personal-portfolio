@@ -3,8 +3,8 @@ title: 3D Scenography (Unity)
 kind: Personal
 tags: Unity, C#, VRChat
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
-  all: 7
-  xr: 4.5
+  all: 10
+  xr: 4
 facts:
   Category: Personal
   Stack: Unity, C#

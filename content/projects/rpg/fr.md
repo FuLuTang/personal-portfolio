@@ -22,4 +22,8 @@ Projet du premier semestre de BUT1, en binôme. L'enseignant fournissait une pet
 - Ennemis (squelette, fantôme) qui bougent seuls, avec une vitesse et un mode de déplacement réglables, en plus de ce que demandait le sujet.
 - Ramassage d'objets : on gagne quand tout est ramassé, on perd si on touche un ennemi.
 
+![En jeu](2DGame_gameing.webp "En jeu : une pièce en tuiles avec des pièces d'or, un squelette et un fantôme") ![Écran Game over](2DGame_gameover.webp "Écran Game over quand un ennemi touche le joueur")
+
 Ce projet m'a fait découvrir la boucle de jeu, l'animation de sprites et la détection de collisions, et m'a appris à organiser un programme C++ en plusieurs classes.
+
+![Écran BRAVO et code C++](2DGame_code.webp "L'écran BRAVO quand le niveau est réussi, à côté du code C++ et de la console")

@@ -36,7 +36,13 @@ Pendant mon stage de développement full-stack IA chez Fuzhou Shangbo Software C
 
 ![Workflow de diagnostic de magasin](diagnosis-workflow.png)
 
+![Diagnostic de magasin : import des données et console](diagnosis-import.jpg "Page de diagnostic : import des fichiers à gauche, progression et journal de la console à droite")
+
 ![Workflow de prix optimal](price-workflow.png)
+
+![Interface de recommandation de prix](price-estimation.jpg "Page de recommandation de prix : import des données et nombre de candidats à gauche, progression et résultats à droite")
+
+![Résultat du calcul de prix et graphique](price-result.jpg "Résultat : les deux prix candidats au profit le plus élevé, et les courbes de ventes, chiffre d'affaires et profit selon le prix ; en survolant la courbe, on voit les chiffres d'un prix")
 
 ![Workflow du support client IA](support-workflow.png)
 
@@ -45,6 +51,8 @@ Pendant mon stage de développement full-stack IA chez Fuzhou Shangbo Software C
 - Interface web et API — Le navigateur transmet les fichiers, lance les tâches et récupère les résultats via FastAPI. Les traitements longs exposent un état et des logs de progression SSE, avec historique et arrêt possible.
 - Orchestration de l’agent — Une boucle AgentLoop spécifique utilise le SDK OpenAI et des points d’accès compatibles configurables. Elle coordonne appels d’outils et plan de travail dans un workspace par exécution, séparant entrées, fichiers intermédiaires et sorties.
 - Données et livraison — Python, Pandas et DuckDB servent au traitement des fichiers et à l’analyse. Des sorties JSON relient backend et interface ; Linux, Uvicorn, systemd et Nginx assurent le déploiement. Une mise à jour automatisée depuis GitHub complète l’exploitation.
+
+![Gestion de l'historique](history.jpg "Gestion de l'historique : heure, scénario, fichiers de données et statut de chaque exécution, avec des boutons pour ouvrir, partager, télécharger ou supprimer")
 
 ```mermaid
 flowchart TB

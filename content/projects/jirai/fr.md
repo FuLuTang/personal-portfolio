@@ -16,6 +16,8 @@ summary: Version communautaire modifiée de VRCX (outil pour VRChat), plus de 10
 
 VRCX-jirai est une version communautaire modifiée de VRCX, l'outil compagnon de VRChat, utilisée par plus de 1000 personnes. Elle améliore la visualisation des données sociales et le suivi des relations.
 
+![Interface de VRCX-jirai](vrcx_jirai_preview.png "Illustration de l'interface : la liste d'amis à gauche, le graphe des relations au milieu, la chronologie d'activité à droite")
+
 ## Fonctionnalités Clés
 
 - **Requête de relation entre deux personnes :** Analyse chaque instance où deux amis étaient dans la même pièce.

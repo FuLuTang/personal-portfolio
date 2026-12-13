@@ -36,7 +36,13 @@ gallery:
 
 ![经营诊断工作流](diagnosis-workflow.png)
 
+![经营诊断：数据导入与控制台](diagnosis-import.jpg "经营诊断页：左侧导入数据文件，右侧是处理进度和诊断控制台日志")
+
 ![最优价格工作流](price-workflow.png)
+
+![价格推荐界面](price-estimation.jpg "价格推荐页：左侧导入数据并选候选价格数量，右侧显示进度和结果")
+
+![价格计算结果与图表](price-result.jpg "结果面板：利润最高的两个候选价格，以及不同售价下的销量、销售额和利润曲线；鼠标悬停可以看到某个售价的具体数据")
 
 ![AI 客服工作流](support-workflow.png)
 
@@ -45,6 +51,8 @@ gallery:
 - Web 界面与 API——浏览器通过 FastAPI 上传文件、启动任务并获取结果。长任务提供状态与 SSE 进度日志，配套历史记录及取消操作。
 - Agent 编排——自定义 AgentLoop 通过 OpenAI SDK 连接可配置的兼容模型接口，在单次运行的 workspace 内组织工具调用与工作计划，并区分输入、处理中间产物与输出。
 - 数据处理与交付——使用 Python、Pandas 和 DuckDB 处理文件与分析数据，以结构化 JSON 对接前后端；通过 Linux、Uvicorn、systemd 和 Nginx 部署，并参与基于 GitHub 的自动更新流程。
+
+![历史记录管理](history.jpg "历史记录管理：每次运行的时间、场景、数据文件和状态，可以打开、分享、下载或删除")
 
 ```mermaid
 flowchart TB

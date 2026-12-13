@@ -3,7 +3,10 @@
    All three languages are rendered up front into .lang-* wrappers, so the
    language switcher keeps working through the same CSS as the rest of the site.
    ```mermaid code blocks are drawn as diagrams (Mermaid is loaded only when a
-   page has one) and redrawn when the light/dark theme changes. */
+   page has one) and redrawn when the light/dark theme changes.
+   An image alone in its paragraph becomes a figure; its markdown title
+   ![alt](file.png "caption") is shown as the caption under it. Images already
+   placed in the text are left out of the gallery at the bottom. */
 (() => {
     'use strict';
 
@@ -18,15 +21,40 @@
 
     const inline = (s) => marked.parseInline(String(s || ''));
 
+    // <p><img title="…"></p> -> <figure><img><figcaption>…</figcaption></figure>
+    function figures(html) {
+        const t = document.createElement('template');
+        t.innerHTML = html;
+        t.content.querySelectorAll('p').forEach((p) => {
+            const imgs = [...p.children].filter((c) => c.tagName === 'IMG');
+            if (!imgs.length || imgs.length !== p.children.length || p.textContent.trim()) return;
+            const fig = document.createElement('figure');
+            fig.className = imgs.length > 1 ? 'detail__fig detail__fig--row' : 'detail__fig';
+            imgs.forEach((img) => fig.appendChild(img));
+            const caption = imgs.map((img) => img.getAttribute('title') || '').filter(Boolean).join(' · ');
+            imgs.forEach((img) => img.removeAttribute('title'));
+            if (caption) {
+                const cap = document.createElement('figcaption');
+                cap.innerHTML = inline(caption);
+                fig.appendChild(cap);
+            }
+            p.replaceWith(fig);
+        });
+        return t.innerHTML;
+    }
+
     function render(slug, lang, cls, { meta, body }) {
         const ui = UI[lang];
         const facts = Array.isArray(meta.facts) ? meta.facts.filter(Array.isArray) : [];
         const links = P.list(meta.links).map((l) => l.match(/^\[(.+)\]\((.+)\)$/)).filter(Boolean);
-        const shots = P.list(meta.gallery).map((g) => P.image(slug, g));
+        const article = figures(P.fixPaths(slug, marked.parse(body)));
+        const placed = new Set([...article.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]));
+        const shots = P.list(meta.gallery).map((g) => P.image(slug, g)).filter(({ src }) => !placed.has(src));
 
         const gallery = shots.length
             ? shots.map(({ alt, src }, i) => `<img class="detail__shot" src="${P.esc(src)}" alt="${P.esc(alt)}"${i ? ' loading="lazy"' : ''}>`).join('')
             : `<div class="detail__plate">${P.esc(meta.plate || '')}</div>`;
+        const showGallery = shots.length || !placed.size;
 
         return `
         <div class="detail__lang ${cls}">
@@ -36,7 +64,7 @@
                 <div class="detail__tags">${P.tags(meta.tags).map((t) => `<span>${P.esc(t)}</span>`).join('')}</div>
             </section>
             <div class="detail__grid">
-                <article class="detail__card detail__md">${P.fixPaths(slug, marked.parse(body))}</article>
+                <article class="detail__card detail__md">${article}</article>
                 <aside class="detail__card">
                     <h2 class="detail__h">${ui.info}</h2>
                     <dl class="detail__facts">
@@ -49,10 +77,10 @@
                     </div>
                 </aside>
             </div>
-            <section class="detail__gallery">
+            ${showGallery ? `<section class="detail__gallery">
                 <h2 class="detail__h">${ui.gallery}</h2>
                 <div class="detail__shots">${gallery}</div>
-            </section>
+            </section>` : ''}
         </div>`;
     }
 

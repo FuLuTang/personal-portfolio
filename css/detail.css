@@ -393,6 +393,45 @@
     cursor: zoom-in;
 }
 
+/* an image alone in its paragraph, with its caption (js/project.js) */
+.detail__fig {
+    margin: 1.1rem 0 1.3rem;
+    text-align: center;
+}
+
+.detail__fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-1);
+    cursor: zoom-in;
+}
+
+.detail__fig--row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    align-items: flex-start;
+}
+
+.detail__fig--row img {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.detail__fig--row figcaption {
+    flex-basis: 100%;
+}
+
+.detail__fig figcaption {
+    margin-top: 0.55rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+}
+
 /* --------------------------------------------------------------------------
    Lightbox (js/lightbox.js): the clicked image flies from its place to the
    centre; next / previous deal the photos like cards

@@ -3,8 +3,8 @@ title: UI/UX Design
 kind: School
 tags: Figma / Penpot, Personas, Prototyping
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
-  all: 12
-  fullstack: 9
+  all: 14
+  fullstack: 10
 facts:
   Category: School
   Stack: Figma / Penpot
@@ -22,3 +22,5 @@ I prototyped a user interface for managing student residences. This process util
 - User Research & Personas definition.
 - Wireframing and Layout planning.
 - High-fidelity prototype in Figma / Penpot.
+
+![Prototype overview in Penpot](StudentResidence_penpot.jpg "Overview of the prototype in Penpot: home page, residence list and details, student list and edit pages, linked into three flows (Flow 1 to 3)")

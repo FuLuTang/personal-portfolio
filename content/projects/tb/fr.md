@@ -21,6 +21,8 @@ points:
 
 Module IA pour le client mail Thunderbird. Il lit les e-mails avec l'API WebExtension de Thunderbird ; un script en arrière-plan appelle une API de chat compatible OpenAI pour faire les résumés, qui sont gardés en cache en local. L'adresse de l'API et le modèle sont configurables.
 
+![Panneau du module dans Thunderbird](tb-ai-summary_main.png "Dans Thunderbird : le panneau affiche le résumé, les mots-clés, le score d'urgence et les actions à faire pour l'e-mail ouvert")
+
 Développement commencé début décembre 2025, envoyé sur le store environ une semaine plus tard. J'ai beaucoup utilisé des assistants de code IA, avec une documentation pour l'IA tenue à jour dans le dépôt.
 
 ## Fonctions de la version publiée
@@ -29,6 +31,8 @@ Développement commencé début décembre 2025, envoyé sur le store environ une
 - Traitement en lot des e-mails récents, avec limite de débit et pool de requêtes.
 - Briefing généré à partir des résumés les plus urgents.
 - Interface en chinois, anglais, français et japonais.
+
+![Page du briefing](tb-ai-summary_briefing.png "Page du briefing : les résumés les plus urgents réunis en un seul texte, avec la liste des e-mails sources") ![Page des réglages](tb-ai-summary_setting.png "Page des réglages : adresse de l'API, modèle, limites de débit, taille du cache et seuil d'urgence du briefing")
 
 ## Version de développement : assistant ReAct
 

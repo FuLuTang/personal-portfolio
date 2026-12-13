@@ -3,9 +3,9 @@ title: AI Chatting Mail Summarizer
 kind: Personal · Published add-on
 tags: Thunderbird, JavaScript, AI Integration, AI Agent
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
-  all: 3
-  ai: 3
-  fullstack: 5
+  all: 5
+  ai: 4
+  fullstack: 7
 facts:
   Category: Personal
   Stack: JavaScript, Thunderbird WebExtension API, OpenAI-compatible API
@@ -29,6 +29,8 @@ cover:
 
 An AI add-on for the Thunderbird mail client. It reads emails through the Thunderbird WebExtension API; a background script calls an OpenAI-compatible chat API to write summaries, which are cached locally. The API address and model are configurable.
 
+![Add-on panel in Thunderbird](tb-ai-summary_main.png "In Thunderbird: the side panel shows the summary, keywords, urgency score and action items of the open email")
+
 I started it in early December 2025 and submitted it to the official store about a week later. I used AI coding assistants heavily and kept AI-facing development docs in the repository.
 
 ## Published version
@@ -37,6 +39,8 @@ I started it in early December 2025 and submitted it to the official store about
 - Rate-limited batch processing of recent emails (token bucket + worker pool).
 - One-click briefing built from the most urgent summaries.
 - UI in Chinese, English, French and Japanese.
+
+![Briefing page](tb-ai-summary_briefing.png "Briefing page: the most urgent summaries merged into one briefing, with its source emails listed") ![Settings page](tb-ai-summary_setting.png "Settings page: API address, model, rate limits, cache size and the urgency threshold for briefings")
 
 ## Development version: ReAct mail assistant
 

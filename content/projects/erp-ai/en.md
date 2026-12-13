@@ -5,7 +5,7 @@ tags: Python, FastAPI, AI Agent, ERP, Linux
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 1
   ai: 1
-  fullstack: 2
+  fullstack: 1
 facts:
   Period: 6 May – 25 July 2026
   Role: Full-stack AI developer intern
@@ -45,7 +45,13 @@ During my full-stack AI internship at Fuzhou Shangbo Software Co., Ltd., I devel
 
 ![Business diagnosis workflow](diagnosis-workflow.png)
 
+![Business diagnosis: data import and console](diagnosis-import.jpg "Business diagnosis page: data files are imported on the left; processing progress and the console log are on the right")
+
 ![Optimal price workflow](price-workflow.png)
+
+![Price recommendation interface](price-estimation.jpg "Price recommendation page: import data and choose the number of candidates on the left, progress and results on the right")
+
+![Price calculation result and chart](price-result.jpg "Result panel: the two candidate prices with the highest profit, and curves of volume, revenue and profit by selling price; hovering shows the figures for one price")
 
 ![AI customer-support workflow](support-workflow.png)
 
@@ -54,6 +60,8 @@ During my full-stack AI internship at Fuzhou Shangbo Software Co., Ltd., I devel
 - Web interface & API — The browser uploads files, starts jobs and retrieves results through FastAPI. Long-running jobs expose status and SSE progress logs, with history and cancellation controls.
 - Agent orchestration — A custom AgentLoop uses the OpenAI SDK and configurable compatible model endpoints. It coordinates tool calls and a work plan inside a run workspace, separating input files, intermediate artifacts and outputs.
 - Data & delivery — Python, Pandas and DuckDB support file processing and analytical work. Structured JSON connects backend outputs to the UI; Linux, Uvicorn, systemd and Nginx support deployment. GitHub-based update automation forms part of the operational workflow.
+
+![History record management](history.jpg "History management: each run's time, scenario, data files and status, with buttons to open, share, download or delete")
 
 ```mermaid
 flowchart TB

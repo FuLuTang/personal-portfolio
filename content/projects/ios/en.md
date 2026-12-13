@@ -3,36 +3,40 @@ title: 4Quadrants (iOS)
 kind: Personal · On the App Store
 tags: SwiftUI, SwiftData, iOS, Microsoft Graph
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
-  all: 9
-  fullstack: 6
+  all: 6
+  fullstack: 4
 facts:
   Category: Personal
   Stack: SwiftUI, SwiftData, WidgetKit, Microsoft Graph
-  Status: Published on the App Store (public beta)
+  Status: Version 1.0 on the App Store (December 2026)
 links:
   - [GitHub](https://github.com/FuLuTang/FourQuadrants)
   - [App Store](https://apps.apple.com/app/id6758995394)
 gallery:
-  - ![Task app showing the four urgency and importance categories](task_ios_4categories.webp)
-  - ![Task app ranking view](task_ios_classement.webp)
-  - ![SwiftUI source code of the task app](task_ios_code.webp)
-summary: Eisenhower-matrix task manager published on the App Store; SwiftUI + SwiftData with widgets and Live Activities. The development version syncs both ways with Microsoft To Do.
+  - ![App Store screenshots: quadrant board, daily timeline, iPad](ios_store_overview.webp)
+summary: Eisenhower-matrix task manager, version 1.0 on the App Store; SwiftUI + SwiftData, widgets, Live Activities and two-way sync with Microsoft To Do.
 cover:
-  - task_ios_4categories.webp
-  - task_ios_classement.webp
-  - task_ios_code.webp
+  - ios_store_board.webp
+  - ios_store_ipad.webp
+  - ios_store_timeline.webp
 ---
 
-A task manager that sorts tasks into four quadrants by importance and urgency. I built it alone in SwiftUI, and it is published on the App Store (iPhone / iPad, Chinese and English).
+A task manager that sorts tasks into four quadrants by importance and urgency. I built it alone in SwiftUI. Version 1.0 is on the App Store for iPhone and iPad, in Chinese and English. An early version had been available since March 2026, but not in Europe or China.
+
+![App Store screenshots: quadrant board, daily timeline, iPad](ios_store_overview.webp "Screenshots from the App Store page: the quadrant board, the daily timeline, and the iPad layout.")
 
 ## Features
 
-- Automatic quadrant from importance and due date; dragging a task to another quadrant adjusts its importance and urgency threshold.
+- Automatic quadrant from importance and due date; dragging a task to another quadrant adjusts its importance and urgency threshold. You choose how long before the due date a task becomes urgent.
 - Quadrant overview, list, and a 24-hour daily timeline (long-press to drag out a block, snapping to 30 minutes).
-- Home-screen widgets (tasks can be completed from the widget) and Live Activities on the lock screen / Dynamic Island.
-- Local storage with SwiftData, shared with the widgets through an App Group.
+- Widgets for the quadrants, quadrant tasks and today's schedule, on the home screen and lock screen; Live Activities on the lock screen and Dynamic Island show the schedule as a timeline.
+- Works locally without an account; data is stored with SwiftData and shared with the widgets through an App Group.
 
-## Development version (not yet on the store)
+## Sync with Microsoft To Do
 
-- **Two-way sync with Microsoft To Do**: sign-in with MSAL, incremental pulls through the Graph delta API; local changes go through an offline queue, only changed fields are sent, conflicts are handled with ETags, and unknown fields are kept untouched.
+- Optional: connect a Microsoft account in the settings.
+- Sign-in with MSAL, incremental pulls through the Graph delta API; local changes go through an offline queue, only changed fields are sent, conflicts are handled with ETags, and unknown fields are kept untouched.
+
+## In development
+
 - A macOS version, with a to-do note that can float on the desktop.

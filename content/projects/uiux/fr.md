@@ -17,3 +17,5 @@ J'ai réalisé le prototypage de l'interface utilisateur pour la gestion de rés
 - Recherche utilisateur & Définition des Personas.
 - Wireframing et planification de la mise en page.
 - Prototype haute fidélité sur Figma / Penpot.
+
+![Vue d'ensemble du prototype dans Penpot](StudentResidence_penpot.jpg "Vue d'ensemble du prototype dans Penpot : accueil, liste et détail des résidences, liste et fiche des étudiants, reliés en trois parcours (Flow 1 à 3)")
