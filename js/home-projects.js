@@ -65,7 +65,7 @@
     }
 
     /* ---------- cards ---------- */
-    // same button on every card, bottom-right; the whole card stays the link
+    // button on the big cards only, bottom-right; every card (big or small) stays one link
     const CTA = '<span class="card__cta"><span class="lang-en">View details</span><span class="lang-cn">查看详情</span><span class="lang-fr">Voir le détail</span>'
         + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
 
@@ -85,7 +85,7 @@
                 const pts = P.list(project[lang].meta.points);
                 return pts.length ? `<ul class="points ${cls}">${pts.map((p) => `<li>${inline(p)}</li>`).join('')}</ul>` : '';
             }).join('') : ''}
-            <div class="card__foot"><ul class="tags">${tags}</ul>${CTA}</div>`;
+            <div class="card__foot"><ul class="tags">${tags}</ul>${big ? CTA : ''}</div>`;
 
         const href = `project.html?p=${encodeURIComponent(slug)}`;
         const attrs = `href="${href}" data-reveal style="--d:${Math.min(i, 3) * 50}ms"`;
