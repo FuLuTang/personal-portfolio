@@ -311,6 +311,40 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
 /* tech icon: one colour, follows the text */
 .ti { width: 1em; height: 1em; flex: none; fill: currentColor; }
 .marquee .ti { opacity: 0.85; }
+
+/* brand colours for the tech icons (Simple Icons hex); --ci-d is used on dark backgrounds */
+.ti[data-i="python"] { --ci: #3776AB; --ci-d: #5A9FD4; }
+.ti[data-i="fastapi"] { --ci: #009688; }
+.ti[data-i="pandas"] { --ci: #150458; --ci-d: #E70488; }
+.ti[data-i="nodedotjs"] { --ci: #5FA04E; }
+.ti[data-i="socketdotio"] { --ci: #010101; --ci-d: #FFFFFF; }
+.ti[data-i="vuedotjs"] { --ci: #42B883; }
+.ti[data-i="vite"] { --ci: #646CFF; --ci-d: #8B91FF; }
+.ti[data-i="javascript"] { --ci: #C9A800; --ci-d: #F7DF1E; }
+.ti[data-i="electron"] { --ci: #47848F; --ci-d: #9FEAF9; }
+.ti[data-i="swift"] { --ci: #F05138; }
+.ti[data-i="unity"] { --ci: #000000; --ci-d: #FFFFFF; }
+.ti[data-i="vrchat"] { --ci: #1B6BE8; --ci-d: #5B9BFF; }
+.ti[data-i="cplusplus"] { --ci: #00599C; --ci-d: #659AD2; }
+.ti[data-i="openjdk"] { --ci: #E76F00; --ci-d: #F89820; }
+.ti[data-i="php"] { --ci: #777BB4; --ci-d: #9A9ED6; }
+.ti[data-i="sqlite"] { --ci: #003B57; --ci-d: #5AB1E0; }
+.ti[data-i="duckdb"] { --ci: #B8A600; --ci-d: #FFF000; }
+.ti[data-i="linux"] { --ci: #C79A00; --ci-d: #FCC624; }
+.ti[data-i="nginx"] { --ci: #009639; --ci-d: #2BC161; }
+.ti[data-i="git"] { --ci: #F05032; }
+.ti[data-i="modelcontextprotocol"] { --ci: #000000; --ci-d: #FFFFFF; }
+.ti[data-i="thunderbird"] { --ci: #0A84FF; --ci-d: #4FA8FF; }
+.ti[data-i="html5"] { --ci: #E34F26; }
+.ti[data-i="dotnet"] { --ci: #512BD4; --ci-d: #8B6DF0; }
+.ti[data-i="agent"] { --ci: var(--accent); }
+.ti[data-i="tool"] { --ci: var(--accent); }
+.ti[data-i="rag"] { --ci: var(--accent); }
+.ti[data-i="db"] { --ci: #336791; --ci-d: #6A9FD0; }
+.ti[data-i] { fill: var(--ci, currentColor); }
+.marquee .ti[data-i], [data-theme="dark"] .ti[data-i] { fill: var(--ci-d, var(--ci, currentColor)); }
+.marquee .ti { opacity: 1; }
+.rows dd > span:hover .ti[data-i] { fill: var(--ci-d, var(--ci, currentColor)); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- 8. facts strip ---------- */
@@ -465,13 +499,13 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
 .rows__row:last-child { border-bottom: 1px solid var(--line); }
 .rows dt { font-family: var(--mono); font-size: 0.74rem; color: var(--ink-3); padding-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .rows dd { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.rows dd span {
+.rows dd > span {
     display: inline-flex; align-items: center; gap: 0.4rem; height: 28px; padding: 0 0.7rem;
     border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface);
     font-size: 0.82rem;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
 }
-.rows dd span:hover { background: var(--ink); color: var(--on-ink); border-color: var(--ink); transform: translateY(-1px); }
+.rows dd > span:hover { background: var(--ink); color: var(--on-ink); border-color: var(--ink); transform: translateY(-1px); }
 
 .stats {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));

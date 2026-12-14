@@ -222,13 +222,15 @@
         'PHP': 'php', 'SQL': 'db', 'PL/SQL': 'db', 'SQLite': 'sqlite', 'DuckDB': 'duckdb', 'Linux': 'linux',
         'Nginx': 'nginx', 'Git': 'git', 'MCP': 'modelcontextprotocol', 'Agents': 'agent', 'Tool calling': 'tool',
         'RAG': 'rag', '.NET': 'dotnet', 'HTML / CSS': 'html5', 'Thunderbird add-on': 'thunderbird',
-        'VRChat worlds & avatars': 'vrchat',
+        'VRChat worlds & avatars': 'vrchat', 'UdonSharp': 'vrchat', 'Agent evaluation': 'agent',
+        'Live agent UI (SSE)': 'agent', 'Framework design': 'agent', 'Sandboxing': 'tool',
     };
     function pillIcons() {
         document.querySelectorAll('.rows dd > span').forEach((pill) => {
-            const id = ICONS[pill.textContent.trim()];
+            const en = pill.querySelector('.lang-en');
+            const id = ICONS[(en || pill).textContent.trim()];
             if (!id || pill.querySelector('.ti')) return;
-            pill.insertAdjacentHTML('afterbegin', `<svg class="ti" aria-hidden="true"><use href="#i-${id}"/></svg>`);
+            pill.insertAdjacentHTML('afterbegin', `<svg class="ti" data-i="${id}" aria-hidden="true"><use href="#i-${id}"/></svg>`);
         });
     }
 
