@@ -1,6 +1,6 @@
 ---
-title: Intégration Web Front-end
-kind: Scolaire
+title: Site web touristique (front-end)
+kind: Projet scolaire
 tags: HTML5, CSS3, Responsive
 facts:
   Catégorie: Scolaire
@@ -8,7 +8,7 @@ facts:
 gallery:
   - ![Website Preview](website.webp)
   - ![Website Code](website_code.webp)
-card_title: Intégration Web
+card_title: Site web touristique
 summary: Front-end d'un site touristique en HTML5 / CSS3.
 ---
 

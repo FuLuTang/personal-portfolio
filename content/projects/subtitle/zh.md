@@ -1,6 +1,6 @@
 ---
 title: 字幕处理工具
-kind: 个人项目
+kind: 个人项目 · 2025
 tags: Python, Tkinter, AI API
 facts:
   分类: 个人

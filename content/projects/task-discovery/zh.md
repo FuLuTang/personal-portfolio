@@ -1,12 +1,12 @@
 ---
 title: 任务发现插件（DeepSeek Harness）
 card_title: 任务发现插件
-kind: 个人项目 · 开源（MIT）
+kind: 个人项目 · 开源 · 2026
 tags: LLM Agent, Node.js, React, 插件
 facts:
   分类: 个人，开源（MIT）
   技术栈: Node.js, React, JavaScript
-  测试: 476 个自动化测试
+  界面语言: 8 种
   状态: 我自己每天在用
 links:
   - [GitHub](https://github.com/FuLuTang/dsh-task-discovery)
@@ -18,7 +18,7 @@ gallery:
 summary: 给 Agent 应用写的插件：盯着邮件、Moodle、GitHub 等渠道，在输入框上方推荐最值得做的 3 件事。
 points:
   - 每个渠道用不调模型的脚本检查，有变化才唤醒 Agent
-  - 沙箱、命令白名单、每日调用预算；476 个测试
+  - 安全和成本可控：沙箱、命令白名单、每日调用预算
 ---
 
 *Save Your Attention.*
@@ -73,7 +73,3 @@ flowchart BT
 - 点击、关闭、👎 都会回传，下一次推荐会更准。
 - 数据存成 JSON，原子写入；文件损坏时转为只读，不丢数据。
 
-## 数字
-
-- 手写约 3.5 万行（宿主、前端、测试），476 个自动化测试全部通过。
-- 界面支持 8 种语言。

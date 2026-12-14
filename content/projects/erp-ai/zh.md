@@ -17,7 +17,7 @@ card_title: ERP AI 实习项目
 summary: 福州商搏软件，2026 年 5–7 月。为在运营的医药零售 ERP 开发 AI 插件。
 points:
   - 从零自研 Agent 框架，未使用现成框架
-  - 迭代权限控制、沙箱隔离与操作可溯源
+  - 多轮迭代权限控制、沙箱隔离和操作溯源
   - 在 Linux 上用 Nginx + systemd 部署
 gallery:
   - ![价格推荐界面](price-estimation.jpg)

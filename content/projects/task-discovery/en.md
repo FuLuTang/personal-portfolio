@@ -1,16 +1,16 @@
 ---
 title: Task Discovery (DeepSeek Harness plugin)
 card_title: Task Discovery
-kind: Personal · Open source (MIT)
+kind: Personal project · Open source · 2026
 tags: LLM Agents, Node.js, React, Plugin
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
-  all: 4
+  all: 5
   ai: 3
   fullstack: 6
 facts:
   Category: Personal, open source (MIT)
   Stack: Node.js, React, JavaScript
-  Tests: 476 automated tests
+  Languages: interface in 8 languages
   Status: Used daily by me
 links:
   - [GitHub](https://github.com/FuLuTang/dsh-task-discovery)
@@ -26,7 +26,7 @@ cover:
 summary: A plugin for an agent app that watches my mail, Moodle, GitHub and other channels, and suggests the 3 things most worth doing, right above the input box.
 points:
   - Cheap scripts check each channel; an agent is woken only when something changed
-  - Sandbox, command allow-list and a daily call budget; 476 tests
+  - Safety and cost under control: sandbox, command allow-list, daily call budget
 ---
 
 *Save Your Attention.*
@@ -81,7 +81,3 @@ The **main conversation** ties the channels together. It keeps track of projects
 - Clicks, dismissals and 👎 are sent back, so the next suggestions get better.
 - Storage is plain JSON written atomically; a damaged file switches to read-only instead of losing data.
 
-## Numbers
-
-- About 35,000 hand-written lines (host, client, tests), 476 automated tests passing.
-- Interface in 8 languages.

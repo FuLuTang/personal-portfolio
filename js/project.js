@@ -6,7 +6,12 @@
    page has one) and redrawn when the light/dark theme changes.
    An image alone in its paragraph becomes a figure; its markdown title
    ![alt](file.png "caption") is shown as the caption under it. Images already
-   placed in the text are left out of the gallery at the bottom. */
+   placed in the text are left out of the gallery at the bottom.
+   Front matter "stats:" draws a row of number cards under the hero:
+     stats:
+       - 2–5% | of the original's user base
+       - 1000+ | users | users          (optional 3rd part: icon name, see ICON)
+   A zh.md / fr.md without stats uses the English ones. */
 (() => {
     'use strict';
 
@@ -20,6 +25,28 @@
     };
 
     const inline = (s) => marked.parseInline(String(s || ''));
+
+    // icons for stats (24px, stroke = currentColor)
+    const ICON = {
+        users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/>',
+        download: '<path d="M12 3.5v12M7 10.5l5 5 5-5"/><path d="M4 18.5v1.5h16v-1.5"/>',
+        star: '<path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>',
+        clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+        check: '<circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/>',
+        chart: '<path d="M4 20h16"/><path d="M7 16.5v-4M12 16.5V7M17 16.5v-7"/>',
+        code: '<path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',
+        vr: '<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h15A1.5 1.5 0 0 1 21 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-4l-2-2.5h-3l-2 2.5h-4A1.5 1.5 0 0 1 3 15.5z"/><circle cx="8" cy="11.5" r="1.6"/><circle cx="16" cy="11.5" r="1.6"/>',
+        phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+        store: '<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/>',
+    };
+
+    // "- 1000+ | users | users" -> { value, label, icon }
+    function stats(meta) {
+        return P.list(meta.stats).map((line) => {
+            const [value, label = '', icon = ''] = line.split('|').map((x) => x.trim());
+            return value ? { value, label, icon: ICON[icon.toLowerCase()] || '' } : null;
+        }).filter(Boolean);
+    }
 
     // <p><img title="…"></p> -> <figure><img><figcaption>…</figcaption></figure>
     function figures(html) {
@@ -51,10 +78,10 @@
         const placed = new Set([...article.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]));
         const shots = P.list(meta.gallery).map((g) => P.image(slug, g)).filter(({ src }) => !placed.has(src));
 
-        const gallery = shots.length
-            ? shots.map(({ alt, src }, i) => `<img class="detail__shot" src="${P.esc(src)}" alt="${P.esc(alt)}"${i ? ' loading="lazy"' : ''}>`).join('')
-            : `<div class="detail__plate">${P.esc(meta.plate || '')}</div>`;
-        const showGallery = shots.length || !placed.size;
+        const gallery = shots.map(({ alt, src }, i) => `<img class="detail__shot" src="${P.esc(src)}" alt="${P.esc(alt)}"${i ? ' loading="lazy"' : ''}>`).join('');
+        // a project without screenshots shows no gallery (the old striped "plate" carried no information)
+        const showGallery = shots.length > 0;
+        const numbers = stats(meta);
 
         return `
         <div class="detail__lang ${cls}">
@@ -63,6 +90,12 @@
                 <h1 class="detail__title">${inline(meta.title)}</h1>
                 <div class="detail__tags">${P.tags(meta.tags).map((t) => `<span>${P.esc(t)}</span>`).join('')}</div>
             </section>
+            ${numbers.length ? `<dl class="detail__stats">${numbers.map(({ value, label, icon }) => `
+                <div class="detail__stat">
+                    <dt>${icon ? `<svg class="detail__stat-ico" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>` : ''}<span>${inline(value)}</span></dt>
+                    <dd>${inline(label)}</dd>
+                </div>`).join('')}
+            </dl>` : ''}
             <div class="detail__grid">
                 <article class="detail__card detail__md">${article}</article>
                 <aside class="detail__card">
@@ -72,7 +105,7 @@
                     </dl>
                     <div class="detail__links">
                         ${links.map(([, label, href]) => `<a class="detail__link" href="${P.esc(P.resolve(slug, href))}" target="_blank" rel="noopener noreferrer">${inline(label)}</a>`).join('')}
-                        <a class="detail__link" href="index.html#projects">${ui.all}</a>
+                        <a class="detail__link" href="index.html#work">${ui.all}</a>
                         <a class="detail__link" href="index.html#contact">${ui.contact}</a>
                     </div>
                 </aside>
@@ -120,7 +153,7 @@
         const root = document.querySelector('[data-project-detail]');
         if (!root) return;
         const slug = new URLSearchParams(location.search).get('p') || '';
-        if (!/^[a-z0-9-]+$/.test(slug)) { location.replace('index.html#projects'); return; }
+        if (!/^[a-z0-9-]+$/.test(slug)) { location.replace('index.html#work'); return; }
 
         try {
             const project = await P.loadProject(slug);

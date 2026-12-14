@@ -1,6 +1,6 @@
 ---
 title: AI Chatting Mail Summarizer
-kind: Personnel · Module publié
+kind: Projet perso · Sur le store Thunderbird · 2025
 tags: Thunderbird, JavaScript, AI Integration, AI Agent
 facts:
   Catégorie: Personnel

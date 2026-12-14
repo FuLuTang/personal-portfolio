@@ -1,9 +1,9 @@
 ---
 title: 4Quadrants (iOS)
-kind: Personal · On the App Store
+kind: Personal project · On the App Store · 2026
 tags: SwiftUI, SwiftData, iOS, Microsoft Graph
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
-  all: 6
+  all: 3
   fullstack: 4
 facts:
   Category: Personal

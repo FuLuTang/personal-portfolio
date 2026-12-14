@@ -1,13 +1,13 @@
 ---
-title: Base de Données Immobilière
-kind: Scolaire
+title: Base de données immobilière
+kind: Projet scolaire
 tags: SQLite, SQL, Data Modeling
 facts:
   Catégorie: Scolaire
   Technologies: SQLite, SQL, Data Modeling
 gallery:
   - ![Database Preview](db_cdm.webp)
-card_title: Base de Données
+card_title: Base de données immobilière
 summary: Modèle conceptuel et SQL pour la gestion immobilière.
 ---
 

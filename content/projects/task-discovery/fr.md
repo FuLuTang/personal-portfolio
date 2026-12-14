@@ -1,12 +1,12 @@
 ---
 title: Task Discovery (plugin DeepSeek Harness)
 card_title: Task Discovery
-kind: Personnel · Open source (MIT)
+kind: Projet perso · Open source · 2026
 tags: Agents LLM, Node.js, React, Plugin
 facts:
   Catégorie: Personnel, open source (MIT)
   Technologies: Node.js, React, JavaScript
-  Tests: 476 tests automatisés
+  Langues: interface en 8 langues
   Statut: Je l'utilise tous les jours
 links:
   - [GitHub](https://github.com/FuLuTang/dsh-task-discovery)
@@ -18,7 +18,7 @@ gallery:
 summary: Un plugin pour une application d'agents : il surveille mes mails, Moodle, GitHub et d'autres canaux, et propose les 3 tâches les plus utiles au-dessus de la zone de saisie.
 points:
   - Des scripts sans modèle vérifient chaque canal ; un agent n'est réveillé qu'en cas de changement
-  - Sandbox, liste blanche de commandes, budget d'appels par jour ; 476 tests
+  - Sécurité et coût maîtrisés : sandbox, liste blanche de commandes, budget d'appels par jour
 ---
 
 *Save Your Attention.*
@@ -73,7 +73,3 @@ La **conversation principale** relie les canaux. Elle suit les projets, les plan
 - Clics, fermetures et 👎 sont renvoyés pour améliorer les suggestions suivantes.
 - Stockage en JSON écrit de façon atomique ; un fichier abîmé passe en lecture seule au lieu de perdre des données.
 
-## Chiffres
-
-- Environ 35 000 lignes écrites à la main (hôte, client, tests), 476 tests automatisés qui passent.
-- Interface en 8 langues.

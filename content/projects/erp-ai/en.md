@@ -1,6 +1,6 @@
 ---
 title: ERP AI · Retail Analysis & Assistance
-kind: Professional internship · 2026
+kind: Internship · 2026
 tags: Python, FastAPI, AI Agent, ERP, Linux
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 1

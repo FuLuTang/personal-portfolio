@@ -52,9 +52,6 @@
         return `<div class="flow" aria-hidden="true">${cols.join(arrow)}</div>`;
     }
 
-    // no screenshot: a perspective grid stands in
-    const wire = '<div class="wire" aria-hidden="true"><span></span></div>';
-
     function images(project) {
         const meta = project.en.meta;
         const cover = P.list(meta.cover);
@@ -68,7 +65,9 @@
     }
 
     /* ---------- cards ---------- */
-    const MORE = '<span class="lang-en">Read more</span><span class="lang-cn">看详情</span><span class="lang-fr">Voir le détail</span>';
+    // same button on every card, bottom-right; the whole card stays the link
+    const CTA = '<span class="card__cta"><span class="lang-en">View details</span><span class="lang-cn">查看详情</span><span class="lang-fr">Voir le détail</span>'
+        + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
 
     function card(project, i, big) {
         const { slug } = project;
@@ -77,34 +76,33 @@
         const flowCols = P.list(meta.flow);
         const title = (m) => inline(m.card_title || m.title);
         const tags = P.tags(meta.tags).map((t) => `<li>${P.esc(t)}</li>`).join('');
-        const num = String(i + 1).padStart(2, '0');
 
         const text = `
-            <p class="card__kind"><span class="card__num">${num}</span>${tri(project, (m) => inline(m.kind))}</p>
+            <p class="card__kind">${tri(project, (m) => String(m.kind || '').split(' · ').map((part, k, all) => `<span class="seg">${inline(part)}${k < all.length - 1 ? ' ·' : ''}</span>`).join(' '))}</p>
             <h3 class="card__title">${tri(project, title)}</h3>
             <p class="card__body">${tri(project, (m) => inline(m.summary))}</p>
             ${big ? P.LANGS.map(([lang, cls]) => {
                 const pts = P.list(project[lang].meta.points);
                 return pts.length ? `<ul class="points ${cls}">${pts.map((p) => `<li>${inline(p)}</li>`).join('')}</ul>` : '';
             }).join('') : ''}
-            <ul class="tags">${tags}</ul>
-            ${big ? `<span class="card__more">${MORE}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>` : ''}`;
+            <div class="card__foot"><ul class="tags">${tags}</ul>${CTA}</div>`;
 
         const href = `project.html?p=${encodeURIComponent(slug)}`;
-        const attrs = `href="${href}" data-reveal style="--d:${Math.min(i, 6) * 70}ms"`;
+        const attrs = `href="${href}" data-reveal style="--d:${Math.min(i, 3) * 50}ms"`;
 
+        // a project without screenshots (or a flow diagram) gets a text-only card:
+        // no placeholder picture
         if (big) {
             const media = pics.length ? stack(pics, 'feature')
-                : flowCols.length ? flow(flowCols, meta.flow_arrows) : wire;
-            return `<a class="card card--big${i % 2 ? ' is-flipped' : ''}" ${attrs}>
-                <div class="card__media">${media}</div>
+                : flowCols.length ? flow(flowCols, meta.flow_arrows) : '';
+            return `<a class="card card--big${media ? '' : ' card--text'}${i % 2 ? ' is-flipped' : ''}" ${attrs}>
+                ${media ? `<div class="card__media">${media}</div>` : ''}
                 <div class="card__text">${text}</div>
                 <span class="corners" aria-hidden="true"></span>
             </a>`;
         }
-        const thumb = pics.length ? stack(pics, 'thumb') : wire;
         return `<a class="card card--tile" ${attrs}>
-            <div class="card__thumb">${thumb}</div>
+            ${pics.length ? `<div class="card__thumb">${stack(pics, 'thumb')}</div>` : ''}
             <div class="card__text">${text}</div>
             <span class="corners" aria-hidden="true"></span>
         </a>`;

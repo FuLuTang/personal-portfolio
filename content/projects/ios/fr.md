@@ -1,6 +1,6 @@
 ---
 title: 4Quadrants (iOS)
-kind: Personnel · Publiée sur l'App Store
+kind: Projet perso · Sur l'App Store · 2026
 tags: SwiftUI, SwiftData, iOS, Microsoft Graph
 facts:
   Catégorie: Personnel

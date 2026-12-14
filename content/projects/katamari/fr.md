@@ -1,12 +1,12 @@
 ---
-title: Jeu 3D multijoueur de boule qui roule (en cours)
-card_title: Jeu 3D multijoueur
-kind: Personnel · En cours
-tags: Unity, C#, Multijoueur, Agents IA
+title: Jeu VR façon Katamari (en cours)
+card_title: Jeu VR de boule qui roule
+kind: Projet perso · Jeu VR en cours · 2026
+tags: Unity, C#, VR, Multijoueur, Agents IA
 facts:
   Catégorie: Personnel
   Technologies: Unity 2022.3, C#
-  Plateforme: VRChat
+  Plateforme: VRChat (PC VR et bureau)
   Statut: En développement, pas encore publié
 gallery:
   - ![En jeu : la boule ramasse des objets](katamari_play.webp)
@@ -14,26 +14,34 @@ gallery:
 cover:
   - katamari_play.webp
   - katamari_editor.webp
-summary: Un jeu 3D multijoueur que je développe seul avec Unity : on fait rouler une boule qui ramasse des objets et grandit. Développé avec des agents IA qui pilotent l'éditeur Unity via MCP.
+summary: Un jeu de boule qui roule, à jouer en VR, inspiré de Katamari Damacy : je l'ai conçu pour être confortable en VR et j'ai réglé les sensations à partir des données du jeu original. Tout le développement est fait par des agents IA que je dirige, qui pilotent Unity via MCP.
 points:
-  - Physique de la boule, ramassage et croissance, mode duel multijoueur (en test)
-  - Environ 500 commits, 800+ tests, 12 optimisations de performance
+  - Pensé pour la VR : vue derrière la boule, indication qui suit la tête, panneaux au pointeur laser, options de confort
+  - Sensations réglées d'après l'original : sprint, sons, noms des objets
 ---
 
-Projet personnel : un jeu 3D multijoueur développé avec Unity, inspiré de Katamari Damacy. On fait rouler une boule, elle ramasse des objets et grandit. Ce qui m'intéresse surtout, c'est la sensation de jeu et l'interaction, plus que copier le jeu original.
+Projet personnel : un jeu de boule qui roule, inspiré de Katamari Damacy, fait pour être joué en VR. On se tient derrière la boule et on la pousse ; elle ramasse tout ce qui est plus petit qu'elle et grandit. Ce qui compte pour moi, c'est qu'on se sente bien avec un casque, pas seulement devant un écran.
 
-![En jeu : la boule ramasse des objets](katamari_play.webp "En jeu : la boule a déjà ramassé des ciseaux et un pistolet à eau.")
+![En jeu : la boule ramasse des objets](katamari_play.webp "En jeu : la boule a déjà ramassé des ciseaux et un pistolet à eau. Les décors sont des éléments de référence temporaires pour le développement ; ils ne seront pas publiés et seront remplacés par des créations originales.")
 
-## Ce qui est fait
+## Pensé pour la VR
 
-- Déplacement et contact de la boule, ramassage des objets, croissance.
-- Un lobby qui mène aux niveaux.
-- Un mode duel à deux joueurs : score partagé, manger l'autre boule, réapparition. Testé pour l'instant dans le simulateur, pas encore avec plusieurs vrais clients.
-- 12 optimisations de performance (chargement des zones selon la position, LOD, GPU instancing…). Dans l'éditeur, le niveau le plus lourd est passé de 25–31 ms à 12–16 ms par image.
+- **Vue confortable** : on est derrière la boule, comme si on la poussait ; la vue reste centrée sur la boule, et avec l'option « réduire la rotation automatique », la caméra ne tourne pas la tête à votre place.
+- **L'information là où on regarde** : l'indication de direction et le nom du dernier objet ramassé suivent la tête de gauche à droite avec un petit retard, à taille fixe.
+- **Menus VR** : les panneaux du lobby (niveaux, aide, réglages) sont de vrais panneaux VR, utilisés avec un pointeur laser.
+- **Retour** : chaque objet ramassé donne un son et une petite vibration de la manette.
+
+## Les sensations de l'original
+
+Au lieu de deviner, j'ai étudié comment fonctionne le remaster officiel et j'ai repris ses règles et ses valeurs : comment le sprint se charge et s'arrête, deux couches de sons (le son du ramassage et celui de l'objet), et les noms des objets en chinois, anglais et japonais. Chaque valeur indique sa source.
+
+## Multijoueur
+
+Un mode duel à deux : score partagé, manger l'autre boule, réapparition. Il marche dans le simulateur ; les tests avec plusieurs vrais joueurs restent à faire.
 
 ## Comment je travaille
 
-Je fais la conception, les choix et la validation ; des agents IA écrivent une grande partie du code. Ils pilotent l'éditeur Unity via MCP for Unity, et une vérification de compilation à distance prend environ 8 secondes. Le projet compte environ 500 commits et plus de 800 tests automatisés (tests Unity et outils Python).
+Je dirige le projet et je prends les décisions de conception ; le code est écrit par des agents IA que je dirige. Je répartis le travail entre des agents pour la recherche, le code et la manipulation d'Unity ; ils pilotent l'éditeur via MCP for Unity, et chaque changement passe des vérifications automatiques de compilation et de tests avant que je l'essaie en VR.
 
 ![Éditeur Unity : le projet en cours](katamari_editor.webp "L'éditeur Unity pendant le développement. À droite, le panneau MCP for Unity que les agents IA utilisent pour piloter l'éditeur.")
 

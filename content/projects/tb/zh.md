@@ -1,6 +1,6 @@
 ---
 title: 邮件智能摘要助手 (AI Chatting Mail Summarizer)
-kind: 个人项目 · 已上架扩展
+kind: 个人项目 · 已上架 Thunderbird 商店 · 2025
 tags: Thunderbird, JavaScript, AI Integration, AI Agent
 facts:
   分类: 个人

@@ -1,6 +1,6 @@
 ---
 title: Tourism Website
-kind: School
+kind: School project
 tags: HTML5, CSS3, Responsive
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 13

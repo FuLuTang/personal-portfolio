@@ -1,7 +1,7 @@
 ---
 title: NEON-UNO
-kind: Scolaire · Projet en équipe
-tags: Vue 3, Node.js, Socket.io, AI Bots
+kind: Projet scolaire · En équipe · 2026
+tags: Vue 3, Node.js, Socket.io, Multijoueur en temps réel
 facts:
   Catégorie: Scolaire (projet en équipe)
   Technologies: Vue 3, Vite, Node.js, Express, Socket.io
@@ -9,37 +9,39 @@ facts:
 links:
   - [GitHub](https://github.com/yassine9-1/neon_uno)
 gallery:
-  - ![Explosion de particules sur un +4](neon_uno_burst.webp)
-  - ![Score flottant après une carte jouée](neon_uno_score.webp)
+  - ![Une partie sur le grand écran](neon_uno_play.gif)
   - ![Lobby : QR code et équipes](neon_uno_lobby.webp)
   - ![Victoire de l'équipe bleue](neon_uno_victory.webp)
 cover:
   - neon_uno_burst.webp
   - neon_uno_score.webp
   - neon_uno_lobby.webp
-summary: Un UNO multijoueur sur grand écran : on rejoint avec son téléphone par QR code, deux équipes jouent toutes en même temps, avec des IA de plusieurs niveaux.
+summary: Un jeu de soirée pour une salle : les téléphones deviennent des manettes, le grand écran sert d'arène, et deux équipes jouent en même temps. La difficulté : garder tous les téléphones et l'écran synchronisés en temps réel.
 points:
-  - 11 PR fusionnées : passage à Vue 3 + Vite, lobby et équipes, joueurs IA
-  - IA : même couleur d'abord, heuristique, anticipation à 2 coups
+  - Beaucoup d'appareils en même temps : chaque carte et chaque secousse s'affichent tout de suite sur le grand écran
+  - Ma partie : le lobby et les équipes, les effets des cartes sur le grand écran, et des joueurs ordinateur pour les places vides
 ---
 
-Un jeu multijoueur en présentiel inspiré du UNO. Le projecteur ou un grand écran sert d'arène commune, et chaque joueur utilise son téléphone comme manette : on scanne un QR code, on est placé dans l'équipe bleue ou rose, et tout le monde joue en même temps. Le premier à poser une carte valide marque des points ; la première équipe à 100 points gagne.
+Un jeu de soirée en présentiel inspiré du UNO. Un projecteur ou un grand écran sert d'arène commune ; chaque joueur scanne un QR code et son téléphone devient une manette. Il n'y a pas de tour : tout le monde, dans les deux équipes, joue en même temps, et la première carte valide marque des points.
 
 ![Lobby avec QR code et équipes](neon_uno_lobby.webp "Le lobby sur le grand écran : les joueurs scannent le QR code avec leur téléphone et sont répartis en deux équipes.")
 
-## Points forts
+## Pourquoi c'est amusant à plusieurs
 
-- On secoue le téléphone pour piocher ; un « virus » apparaît au hasard et il faut secouer le téléphone en 5 secondes pour guérir, sinon on pioche 2 cartes.
-- Un Skip ou un Reverse gèle toute l'équipe adverse pendant quelques secondes.
-- Le score tient compte du nombre de cartes en main, de la variété des couleurs, d'une pénalité pour la même couleur jouée à la suite, de la durée de la partie et du nombre de joueurs.
-- Dans le lobby, on peut équilibrer les équipes et ajouter jusqu'à 5 IA.
+- Pas besoin d'attendre son tour : toute la salle joue en même temps, l'écran bouge sans arrêt.
+- Le téléphone n'est pas qu'un bouton : on le secoue pour piocher, et vite quand un « virus » apparaît, sinon on pioche 2 cartes.
+- Jeu d'équipe : un Skip ou un Reverse gèle toute l'équipe adverse pendant quelques secondes.
 
-![Explosion arc-en-ciel sur un +4](neon_uno_burst.webp) ![Score qui monte après une carte](neon_uno_score.webp "Effets sur le grand écran : une explosion arc-en-ciel sur un +4, et le score qui monte après une carte valide.")
+![Une partie sur le grand écran](neon_uno_play.gif "Une partie sur le grand écran : des joueurs ordinateur en deux équipes, un +4 qui explose en arc-en-ciel, les points qui s'envolent, la barre de rivalité en haut.")
+
+## La difficulté
+
+Beaucoup de téléphones jouent au même moment, et le grand écran doit montrer le résultat tout de suite et de façon juste. Les téléphones et l'écran parlent à un serveur Node.js avec Socket.io, qui décide quelle carte compte et envoie le nouvel état à tout le monde.
 
 ## Ma partie
 
-- 11 PR fusionnées dans le projet d'équipe (dont 5 confiées à l'agent de code Copilot, que j'ai relues puis fusionnées).
-- J'ai mené le passage du front-end à Vue 3 + Vite, et fait le lobby avec les équipes, l'écran de départ, les animations des cartes et les visuels des cartes.
-- J'ai écrit les joueurs IA : même couleur d'abord, une heuristique par priorité de cartes, et le niveau le plus fort qui anticipe 2 coups et choisit la carte qui rapporte le plus de points par seconde.
+- Le lobby : entrée par QR code, équipes équilibrées.
+- Le côté grand écran : effets des cartes, animations du score et visuels des cartes, pour que la salle suive la partie de loin.
+- Des joueurs ordinateur (avec des règles, pas de l'IA) pour remplir les places vides.
 
 ![Victoire de l'équipe bleue](neon_uno_victory.webp "Fin de partie : l'équipe bleue atteint 100 points en premier.")

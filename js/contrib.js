@@ -64,16 +64,35 @@
             return head + row(item);
         }).join('');
 
-        // the skills panel repeats the merged count
-        document.querySelectorAll('[data-contrib-stat]').forEach((el) => {
-            const value = numbers[el.dataset.contribStat];
-            if (value !== undefined) el.textContent = value;
-        });
+    }
+
+    /* Month names above the calendar image, in the page's language. The image
+       (ghchart) shows 53 week columns, 12px apart on a 636px grid; the last column
+       is the current week (weeks start on Sunday, dates in UTC). A month is
+       labelled at the first column whose Sunday falls in it; the partial month in
+       column 0 is labelled only when the next label is at least 3 columns away. */
+    function months(el) {
+        const DAY = 86400000;
+        const now = new Date();
+        const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+        const first = today - new Date(today).getUTCDay() * DAY - 52 * 7 * DAY;
+        const cols = [];
+        for (let c = 0; c < 53; c += 1) {
+            const d = new Date(first + c * 7 * DAY);
+            const prev = c ? new Date(first + (c - 1) * 7 * DAY) : null;
+            if (!prev || prev.getUTCMonth() !== d.getUTCMonth()) cols.push([c, d]);
+        }
+        if (cols.length > 1 && cols[0][0] === 0 && cols[1][0] < 3) cols.shift();
+        const name = (d, locale) => d.toLocaleDateString(locale, { month: 'short', timeZone: 'UTC' });
+        el.innerHTML = cols.filter(([c]) => c < 51).map(([c, d]) =>
+            `<span style="left:${((c * 12) / 636) * 100}%">${tri([name(d, 'en-US'), name(d, 'zh-CN'), name(d, 'fr-FR')])}</span>`).join('');
     }
 
     function init() {
         const root = document.querySelector('[data-contrib]');
         if (!root) return;
+        const monthRow = root.querySelector('[data-gh-months]');
+        if (monthRow) months(monthRow);
         fetch('data/contributions.json', { cache: 'no-cache' })
             .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
             .then((data) => render(root, data))

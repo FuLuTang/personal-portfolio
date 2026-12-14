@@ -1,7 +1,7 @@
 ---
 title: NEON-UNO
-kind: School · Team project
-tags: Vue 3, Node.js, Socket.io, AI Bots
+kind: School project · Team · 2026
+tags: Vue 3, Node.js, Socket.io, Real-time multiplayer
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 7
   fullstack: 3
@@ -13,37 +13,40 @@ facts:
 links:
   - [GitHub](https://github.com/yassine9-1/neon_uno)
 gallery:
-  - ![Rainbow particle burst on a +4 card](neon_uno_burst.webp)
-  - ![Floating score after a card is played](neon_uno_score.webp)
+  - ![A round on the big screen](neon_uno_play.gif)
   - ![Lobby with QR code and teams](neon_uno_lobby.webp)
   - ![Blue team wins](neon_uno_victory.webp)
 cover:
+  - neon_uno_play.webp
   - neon_uno_burst.webp
   - neon_uno_score.webp
   - neon_uno_lobby.webp
-summary: A local multiplayer UNO on a shared big screen: players join with their phones by QR code, two teams play all at once, with AI players of several strengths.
+summary: A party game for one room: phones become controllers, the big screen is the arena, and two teams play all at once. The challenge is keeping every phone and the screen in sync in real time.
 points:
-  - 11 merged PRs: move to Vue 3 + Vite, lobby and teams, AI players
-  - AI tiers: same colour first, heuristic, 2-step lookahead
+  - Many devices at once: every card and every shake shows up on the big screen instantly
+  - My part: the lobby and teams, the card effects on the big screen, and computer players to fill empty seats
 ---
 
-A local multiplayer game inspired by UNO. A projector or big screen is the shared arena, and each player uses their own phone as a controller: scan a QR code, get placed in the blue or pink team, and everyone plays at the same time. The first valid card scores; the first team to 100 points wins.
+A local party game inspired by UNO. A projector or big screen is the shared arena; each player scans a QR code and their phone becomes the controller. There are no turns: everyone in the two teams plays at the same time, and the first valid card scores.
 
 ![Lobby with QR code and teams](neon_uno_lobby.webp "The lobby on the big screen: players scan the QR code with their phone and are split into two teams.")
 
-## Highlights
+## Why it is fun in a room
 
-- Shake your phone to draw; random "virus" events must be cured by shaking within 5 seconds, or you draw 2 cards.
-- Playing Skip / Reverse freezes the whole opposing team for a few seconds.
-- Scoring combines hand size, colour variety in the hand, a penalty for playing the same colour in a row, game length and number of players.
-- The lobby can balance the teams and add up to 5 AI players.
+- No waiting for your turn: the whole room plays at once, so the screen keeps moving.
+- The phone is more than a button: shake it to draw, and shake it fast when a random "virus" appears, or you draw 2 cards.
+- Team moves: a Skip or Reverse freezes the whole other team for a few seconds.
 
-![Rainbow particle burst on a +4 card](neon_uno_burst.webp) ![Floating score after a card is played](neon_uno_score.webp "Card effects on the big screen: a rainbow burst on a +4, and the score floating up after a valid card.")
+![A round on the big screen](neon_uno_play.gif "A round on the big screen: computer players in two teams, a +4 bursting in rainbow particles, scores flying up, the tug-of-war bar at the top.")
+
+## What made it hard
+
+Many phones play at the same moment, and the big screen has to show the result right away and fairly. Phones and the screen talk to a Node.js server over Socket.io, which decides which card counts and sends the new state to everyone.
 
 ## My part
 
-- 11 merged PRs in the team project (5 of them were assigned to the Copilot coding agent, then reviewed and merged by me).
-- Led the move of the front end to Vue 3 + Vite; built the lobby and team assignment, the start screen, card animations and card art.
-- Wrote the AI players: same colour first, a heuristic based on card priority, and a strongest tier that looks two moves ahead and picks the card with the best points per second.
+- The lobby: join by QR code, balanced teams.
+- The big-screen side of the game: card effects, score animations and card art, so that the room can follow what happens from far away.
+- Computer players (rule-based, not AI) to fill empty seats when there are not enough people.
 
 ![Blue team wins](neon_uno_victory.webp "End of a round: the blue team reaches 100 points first.")

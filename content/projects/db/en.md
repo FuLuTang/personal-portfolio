@@ -1,6 +1,6 @@
 ---
 title: Real Estate DB
-kind: School
+kind: School project
 tags: SQLite, SQL, Data Modeling
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 12

@@ -1,6 +1,6 @@
 ---
 title: Subtitle Tool
-kind: Personal
+kind: Personal project · 2025
 tags: Python, Tkinter, AI API
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 11

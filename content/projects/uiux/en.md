@@ -1,6 +1,6 @@
 ---
 title: UI/UX Design
-kind: School
+kind: School project
 tags: Figma / Penpot, Personas, Prototyping
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 14

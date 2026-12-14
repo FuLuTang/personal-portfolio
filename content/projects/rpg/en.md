@@ -1,6 +1,7 @@
 ---
-title: 2D RPG Game
-kind: School · pair project · BUT1
+title: 2D pixel-art game in C++
+card_title: 2D pixel-art game (C++)
+kind: School project · 2 people · 1st year · 2024–25
 tags: C++, SDL2, Game logic
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 9
@@ -13,24 +14,28 @@ gallery:
   - ![Gameplay](2DGame_gameing.webp)
   - ![Game Over Screen](2DGame_gameover.webp)
   - ![Code Snippet](2DGame_code.webp)
-summary: As a pair, we wrote all the game logic of a 2D pixel-art adventure game in C++, on top of a small SDL2 base provided by the teacher.
+summary: First-year pair project, code mostly written by me: on a small SDL2 base from the instructor, I designed the tile dictionary and level file formats and wrote the game in C++: movement and collisions, coins, chasing enemies, win and loss.
 cover:
   - 2DGame_gameing.webp
   - 2DGame_gameover.webp
   - 2DGame_code.webp
 ---
 
-First-semester BUT1 project, done in a pair. The teacher provided a small base that wraps the SDL2 window, images and keyboard events; we wrote the game itself in C++ on top of it.
+A first-year (BUT1) project for two. The instructor gave a small base that wraps SDL2: the window, drawing sprites, keyboard events and the game clock. I wrote almost all of the game itself in C++.
 
-## What we wrote
+![Gameplay](2DGame_gameing.webp "The level: a room made of 16×16 tiles, with coins to collect, a skeleton and a ghost.")
 
-- Loading levels and the item dictionary from text files; a tile map with walkable and blocked cells.
-- Character movement, walking animation and collision detection.
-- Enemies (skeleton, ghost) that move on their own, with adjustable speed and movement mode, beyond what the assignment asked.
-- Picking up items: you win when everything is collected and lose if an enemy touches you.
+## What I built
 
-![Gameplay](2DGame_gameing.webp "Gameplay: a tile-map room with coins, a skeleton and a ghost") ![Game over screen](2DGame_gameover.webp "Game over screen after an enemy touches the player")
+- **Data-driven levels**: a tile dictionary file (85 tiles: name, position on the sprite sheet, and a property such as wall or coin) and a level file listing objects and their cells. The game reads both; names are found with a binary search.
+- **Five classes with clear roles**: tile, dictionary, object, level and character.
+- **Movement and collisions**: the player moves cell by cell; walls come from the tile property, not from the code.
+- **Game rules**: coins are picked up and counted; when none are left, you win. If an enemy touches you, it is game over.
+- **Enemies**: a skeleton and a ghost chase the player with two different patterns (horizontal first or vertical first); their speed and pattern can be changed. They chase in a simple way, without path-finding.
+- **Walking animation** in four directions from the sprite sheet.
 
-This project was my first contact with a game loop, sprite animation and collision checks, and it taught me to organise a C++ program into several classes.
+![Game over screen](2DGame_gameover.webp "Touched by an enemy: game over.")
 
-![BRAVO screen and C++ code](2DGame_code.webp "The BRAVO screen when the level is cleared, next to the C++ source and console output in the editor")
+It was my first game loop (events, update, drawing) and my first time splitting a C++ program into several classes.
+
+![Win screen and C++ code](2DGame_code.webp "The win screen next to the C++ source and the console output.")

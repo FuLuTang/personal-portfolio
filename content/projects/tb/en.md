@@ -1,9 +1,9 @@
 ---
 title: AI Chatting Mail Summarizer
-kind: Personal · Published add-on
+kind: Personal project · On the Thunderbird store · 2025
 tags: Thunderbird, JavaScript, AI Integration, AI Agent
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
-  all: 5
+  all: 6
   ai: 4
   fullstack: 7
 facts:

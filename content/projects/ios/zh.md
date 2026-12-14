@@ -1,6 +1,6 @@
 ---
 title: 项限 / 4Quadrants 四象限任务管理 (iOS)
-kind: 个人项目 · 已上架 App Store
+kind: 个人项目 · 已上架 App Store · 2026
 tags: SwiftUI, SwiftData, iOS, Microsoft Graph
 facts:
   分类: 个人

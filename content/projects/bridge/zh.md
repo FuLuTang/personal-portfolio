@@ -1,6 +1,6 @@
 ---
 title: 桥牌叫牌辅助系统
-kind: 校内项目 · 9 人团队
+kind: 校内项目 · 9 人 · 2026
 tags: LLM Agent, 多 Agent 编排, 评测, Vue 3
 facts:
   分类: 校内（9 人团队，Scrum）
@@ -8,10 +8,11 @@ facts:
   技术栈: Python, FastAPI, Vue 3, Vite, SSE
   源码: 托管于学校 GitLab（未公开）
 gallery:
-  - ![分数刻度：AI 合约对比最优结果](bridge_analyse_ecart.webp)
-  - ![悬停叫品查看 Agent 的推理](bridge_raisonnement.webp)
-  - ![回放：四个 Agent 依次叫牌](bridge_deroule.webp)
-  - ![对话助手用手牌和 DDA 卡片回答](bridge_chat_cartes.webp)
+  - ![牌桌上的四家手牌](bridge_hands.webp)
+  - ![回放：四个 Agent 依次叫牌](bridge_replay.gif)
+  - ![分数刻度：AI 结果对比最优结果](bridge_echelle.webp)
+  - ![悬停叫品查看 Agent 的推理](bridge_reasoning.webp)
+  - ![对话助手用卡片回答](bridge_chat.webp)
 summary: 我把 AI 叫牌改成多 Agent（4 个座位 Agent + 编排器），并搭了可复现的评测流程来测量和优化；同时是前端的主要开发者。
 points:
   - 4 个座位 Agent + 编排器，信息隔离有自动化测试
@@ -21,18 +22,15 @@ points:
 
 学校 SAÉ 团队项目，9 人，按 Scrum 冲刺开发。系统帮助桥牌玩家录入牌局、分析叫牌。
 
+![牌桌上的四家手牌](bridge_hands.webp "牌桌：四家手牌，带点力和牌型。每次分析都从这里开始。")
+
 ## AI 叫牌 Agent（我负责的部分）
 
 - **架构**：自己写的通用 Agent 循环和工具注册，支持 OpenAI 和 Anthropic 两种接口。4 个座位 Agent 由一个编排器调度。
 - **信息隔离**：编排器是唯一看得到四家手牌的部分，每个座位只拿到自己的手牌、公开叫牌和局况。有一个测试专门检查：换掉另外三家的牌，这个座位发给模型的请求必须一字节不变。
 - **兜底**：非法叫牌带着理由退回给模型重试，最多 2 次；还不行，这一回合交给规则引擎。
-- **前端**：用 SSE 实时显示每个 Agent 的思考和工具调用。
 
-![回放：四个 Agent 依次叫牌](bridge_deroule.webp "叫牌回放：四个座位 Agent 依次叫牌，每人头上的气泡是模型自己的推理（界面是法语）。")
-
-- 同一套 Agent 底座后来也用在了对话助手和照片导入牌局上。
-
-![对话助手用手牌和 DDA 卡片回答](bridge_chat_cartes.webp "用同一套 Agent 底座做的对话助手，用手牌和 DDA 表的卡片来回答。")
+![回放：四个 Agent 依次叫牌](bridge_replay.gif "叫牌回放：四个座位 Agent（扑克牌小人）依次叫牌，思考时头上的气泡显示模型自己的推理。")
 
 ## 测量与优化
 
@@ -42,11 +40,15 @@ points:
 - **第二轮**：加了一个「试叫」工具，结果整体更慢（它占了 59% 的时间），第三轮撤回。
 - **最终对比**（15 副牌各打两遍）：平均离最优结果的差距和规则引擎持平（5.53 vs 5.47 IMP），但大错（差 10 IMP 以上）更少：30 次里 7 次，规则引擎 10 次。
 
-![分数刻度：AI 合约对比最优结果](bridge_analyse_ecart.webp "每副牌都和双明手分析算出的最优结果对比：这一副 AI 停在 6♣，最优是 7SA，差 13 IMP。")
+![分数刻度：AI 结果对比最优结果](bridge_echelle.webp "每副牌都和双明手分析算出的最优结果对比。这一副 AI 停在 6♣，最优是 7SA：少拿 830 分，约 13 IMP。")
 
-## 前端
+## 让 AI 的思考看得见
 
-- 用 Vue 3 + Vite 从零搭起前端，是前端的主要开发者。
-- 逐张选牌录入，最后一手自动补全；和后端约定牌局 JSON 格式，负责前后端联调。
+- 分析窗口按 PO 的样例把 AI 的叫牌排成表格；鼠标停在任何一个叫品上就能看到它的理由。
 
-![悬停叫品查看 Agent 的推理](bridge_raisonnement.webp "鼠标停在某个叫品上，显示 Agent 按 SEF 2024 给出的理由。")
+![悬停叫品查看 Agent 的推理](bridge_reasoning.webp "鼠标停在某个叫品上，显示 Agent 按 SEF 2024 给出的理由，以及它当时手里的牌。")
+
+- 回放功能用四个扑克牌小人和思考气泡重演整个叫牌过程，能看到每个 Agent 轮流思考。
+- 用同一套 Agent 底座做的对话助手，回答关于这副牌的问题，用卡片而不是一大段文字来回复。
+
+![对话助手用卡片回答](bridge_chat.webp "对话助手通过工具读取牌局和双明手表，用卡片回答：四家手牌和 DDA 表。")

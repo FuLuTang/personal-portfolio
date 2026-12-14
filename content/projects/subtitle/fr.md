@@ -1,6 +1,6 @@
 ---
 title: Outil de Traitement de Sous-titres
-kind: Personnel
+kind: Projet perso · 2025
 tags: Python, Tkinter, AI API
 facts:
   Catégorie: Personnel
