@@ -14,10 +14,11 @@ gallery:
 cover:
   - katamari_play.webp
   - katamari_editor.webp
-summary: Un jeu de boule qui roule, à jouer en VR, inspiré de Katamari Damacy : je l'ai conçu pour être confortable en VR et j'ai réglé les sensations à partir des données du jeu original. Tout le développement est fait par des agents IA que je dirige, qui pilotent Unity via MCP.
+summary: Un jeu de boule qui roule, à jouer en VR, inspiré de Katamari Damacy. J'ai conçu l'architecture et les systèmes, rendu le jeu confortable en VR et réglé les sensations à partir des valeurs de l'original ; des agents IA qui pilotent Unity via MCP accélèrent l'implémentation, et je relis chaque changement avant de le tester en VR.
 points:
   - Pensé pour la VR : vue derrière la boule, indication qui suit la tête, panneaux au pointeur laser, options de confort
   - Sensations réglées d'après l'original : sprint, sons, noms des objets
+  - Mon rôle : architecture, confort VR, réglages et relecture ; la plupart du code est écrit par des agents IA
 ---
 
 Projet personnel : un jeu de boule qui roule, inspiré de Katamari Damacy, fait pour être joué en VR. On se tient derrière la boule et on la pousse ; elle ramasse tout ce qui est plus petit qu'elle et grandit. Ce qui compte pour moi, c'est qu'on se sente bien avec un casque, pas seulement devant un écran.
@@ -41,7 +42,7 @@ Un mode duel à deux : score partagé, manger l'autre boule, réapparition. Il m
 
 ## Comment je travaille
 
-Je dirige le projet et je prends les décisions de conception ; le code est écrit par des agents IA que je dirige. Je répartis le travail entre des agents pour la recherche, le code et la manipulation d'Unity ; ils pilotent l'éditeur via MCP for Unity, et chaque changement passe des vérifications automatiques de compilation et de tests avant que je l'essaie en VR.
+Ma part, c'est l'architecture et la conception des systèmes, les choix pour le confort en VR, et le travail sur les valeurs du jeu original, que je règle jusqu'à ce que les sensations soient justes. Pour l'implémentation, j'utilise des agents IA qui pilotent l'éditeur Unity via MCP for Unity : ils écrivent la plupart du code, d'après ma conception. Je relis chaque changement, et rien n'est validé avant de compiler, de passer les tests automatiques et de marcher quand je l'essaie moi-même avec un casque.
 
 ![Éditeur Unity : le projet en cours](katamari_editor.webp "L'éditeur Unity pendant le développement. À droite, le panneau MCP for Unity que les agents IA utilisent pour piloter l'éditeur.")
 

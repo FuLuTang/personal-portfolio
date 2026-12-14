@@ -1,9 +1,11 @@
 name: Update project index
 
 # The home page builds its project cards from content/projects/<slug>/*.md.
-# Pages can't list folders, so this keeps content/projects/index.json in sync
+# Pages can't list folders, so this keeps content/projects/index.json in sync:
+# the project folders, plus the pixel size of every image in them (the pages put
+# width/height on each <img> so nothing jumps while large images load).
 # Runs on every push to main — direct commits and merged PRs alike — and only
-# commits when the folder list actually changed. Its own commit (made with
+# commits when the folder list or an image size actually changed. Its own commit (made with
 # GITHUB_TOKEN) doesn't trigger another run.
 on:
   push:

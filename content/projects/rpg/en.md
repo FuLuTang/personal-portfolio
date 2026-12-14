@@ -5,7 +5,7 @@ kind: School project · 2 people · 1st year · 2024–25
 tags: C++, SDL2, Game logic
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 9
-  xr: 3
+  xr: 4
 facts:
   Category: School (pair project, BUT1 semester 1)
   Stack: C++, SDL2, SDL_image

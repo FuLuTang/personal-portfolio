@@ -43,9 +43,16 @@
         return img;
     }
 
+    // wide diagrams (an ERD, a design board) stay small even full-screen: link to the file itself,
+    // where the browser can zoom it
+    const ORIGINAL = { zh: '查看原图', fr: "Voir l'original", en: 'Open original' };
+
     function caption() {
+        const lang = (document.documentElement.lang || 'en').slice(0, 2);
+        const href = (current.src || '').replace(/"/g, '%22');
         box.querySelector('.lb__cap').innerHTML =
-            `<span class="lb__count">${index + 1} / ${items.length}</span>${current.alt ? current.alt.replace(/</g, '&lt;') : ''}`;
+            `<span class="lb__count">${index + 1} / ${items.length}</span>${current.alt ? current.alt.replace(/</g, '&lt;') : ''}`
+            + `<a class="lb__orig" href="${href}" target="_blank" rel="noopener">${ORIGINAL[lang] || ORIGINAL.en} ↗</a>`;
     }
 
     function open(el) {

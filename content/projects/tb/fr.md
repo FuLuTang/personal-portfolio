@@ -1,7 +1,7 @@
 ---
 title: AI Chatting Mail Summarizer
 kind: Projet perso · Sur le store Thunderbird · 2025
-tags: Thunderbird, JavaScript, AI Integration, AI Agent
+tags: Thunderbird, JavaScript, Intégration IA, Agent IA
 facts:
   Catégorie: Personnel
   Technologies: JavaScript, API WebExtension de Thunderbird, API compatible OpenAI
@@ -10,9 +10,9 @@ links:
   - [GitHub](https://github.com/FuLuTang/tb-ai-summary)
   - [Modules Thunderbird](https://addons.thunderbird.net/thunderbird/addon/ai-chatting-mail-summarizer/)
 gallery:
-  - ![Main Interface](tb-ai-summary_main.png)
-  - ![Briefing Feature](tb-ai-summary_briefing.png)
-  - ![Settings Page](tb-ai-summary_setting.png)
+  - ![Panneau du module dans Thunderbird](tb-ai-summary_main.png)
+  - ![Page du briefing](tb-ai-summary_briefing.png)
+  - ![Page des réglages](tb-ai-summary_setting.png)
 summary: Module IA de résumé d'e-mails publié sur le store officiel de Thunderbird : résumé, score d'urgence, traitement en lot et briefing. La version de développement ajoute un assistant ReAct que j'ai écrit.
 points:
   - Version publiée : résumés, urgence de 1 à 10, traitement en lot limité en débit, briefing

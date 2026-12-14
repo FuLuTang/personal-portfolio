@@ -2,6 +2,7 @@
 title: Tourism Website
 kind: School project
 tags: HTML5, CSS3, Responsive
+compact: true
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 13
   fullstack: 9
@@ -17,7 +18,7 @@ cover:
   - website_code.webp
 ---
 
-Creation of a website in a group, using HTML and CSS. This is a web development project to present a tourist site. Realized in collaboration with two classmates, I was responsible for the "Contact" page, the global CSS style, as well as the navigation bar and the footer. The site is responsive, adapting dynamically to different window sizes, and has passed W3C certification. This project allowed me to reinforce my basic HTML development skills, CSS formatting, and to understand the process of putting a website online.
+Creation of a website in a group, using HTML and CSS. This is a web development project to present a tourist site. Built with two classmates; I was responsible for the "Contact" page, the global CSS style, as well as the navigation bar and the footer. The site is responsive, adapting dynamically to different window sizes, and has passed W3C validation. This project allowed me to reinforce my basic HTML development skills, CSS formatting, and to understand the process of putting a website online.
 
 ![Home page of the L'Envol site](website.webp "Home page of the L'Envol site: navigation bar, intro video and price table")
 

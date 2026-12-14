@@ -8,9 +8,9 @@ facts:
   技术栈: C++, SDL2, SDL_image
   时间: 2024 年 10 月 – 2025 年 1 月
 gallery:
-  - ![Gameplay](2DGame_gameing.webp)
-  - ![Game Over Screen](2DGame_gameover.webp)
-  - ![Code Snippet](2DGame_code.webp)
+  - ![游戏画面](2DGame_gameing.webp)
+  - ![失败画面](2DGame_gameover.webp)
+  - ![过关画面与 C++ 代码](2DGame_code.webp)
 summary: 大一的两人项目，代码基本由我写：在老师给的 SDL2 小框架上，我设计了图块字典和关卡文件格式，用 C++ 写完游戏：移动和碰撞、金币、追人的敌人、胜负判定。
 ---
 

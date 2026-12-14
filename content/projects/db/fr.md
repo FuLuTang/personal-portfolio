@@ -1,12 +1,12 @@
 ---
 title: Base de données immobilière
 kind: Projet scolaire
-tags: SQLite, SQL, Data Modeling
+tags: SQLite, SQL, Modélisation des données
 facts:
   Catégorie: Scolaire
-  Technologies: SQLite, SQL, Data Modeling
+  Technologies: SQLite, SQL, Modélisation des données
 gallery:
-  - ![Database Preview](db_cdm.webp)
+  - ![Modèle conceptuel de données](db_cdm.webp)
 card_title: Base de données immobilière
 summary: Modèle conceptuel et SQL pour la gestion immobilière.
 ---
@@ -15,8 +15,8 @@ Il s'agit d'une base de données pour un système de gestion immobilière. Elle 
 
 ![Modèle conceptuel de données](db_cdm.webp "Modèle conceptuel de données : propriétaires, clients, agents, contrats, demandes et biens, et les liens entre eux")
 
-## Points Techniques
+## Points techniques
 
-- Conception de Schéma Relationnel.
+- Conception du schéma relationnel.
 - Requêtes SQL complexes.
 - Contraintes d'intégrité des données.

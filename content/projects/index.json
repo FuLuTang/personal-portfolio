@@ -1,16 +1,260 @@
-[
-  "bridge",
-  "db",
-  "erp-ai",
-  "ios",
-  "jirai",
-  "katamari",
-  "neon-uno",
-  "rpg",
-  "subtitle",
-  "task-discovery",
-  "tb",
-  "uiux",
-  "unity",
-  "web"
-]
+{
+  "projects": [
+    "bridge",
+    "db",
+    "erp-ai",
+    "ios",
+    "jirai",
+    "katamari",
+    "neon-uno",
+    "rpg",
+    "subtitle",
+    "task-discovery",
+    "tb",
+    "uiux",
+    "unity",
+    "web"
+  ],
+  "sizes": {
+    "bridge": {
+      "bridge_chat.webp": [
+        838,
+        1180
+      ],
+      "bridge_echelle.webp": [
+        1036,
+        328
+      ],
+      "bridge_hands.webp": [
+        1600,
+        932
+      ],
+      "bridge_reasoning.webp": [
+        960,
+        562
+      ],
+      "bridge_replay.gif": [
+        900,
+        397
+      ],
+      "bridge_replay.webp": [
+        900,
+        397
+      ]
+    },
+    "db": {
+      "db_cdm.webp": [
+        550,
+        537
+      ]
+    },
+    "erp-ai": {
+      "diagnosis-import.jpg": [
+        1168,
+        1478
+      ],
+      "history.jpg": [
+        2492,
+        1248
+      ],
+      "price-estimation.jpg": [
+        2522,
+        2494
+      ],
+      "price-result.jpg": [
+        1542,
+        1594
+      ]
+    },
+    "ios": {
+      "ios_store_board.webp": [
+        508,
+        1100
+      ],
+      "ios_store_ipad.webp": [
+        826,
+        1100
+      ],
+      "ios_store_overview.webp": [
+        1962,
+        1140
+      ],
+      "ios_store_timeline.webp": [
+        508,
+        1100
+      ]
+    },
+    "jirai": {
+      "jirai_app.webp": [
+        1600,
+        908
+      ],
+      "jirai_erd.svg": [
+        3484,
+        916
+      ]
+    },
+    "katamari": {
+      "katamari_editor.webp": [
+        1600,
+        870
+      ],
+      "katamari_play.webp": [
+        1600,
+        900
+      ]
+    },
+    "neon-uno": {
+      "neon_uno_burst.webp": [
+        1600,
+        908
+      ],
+      "neon_uno_lobby.webp": [
+        1600,
+        908
+      ],
+      "neon_uno_play.gif": [
+        880,
+        495
+      ],
+      "neon_uno_play.webp": [
+        1600,
+        900
+      ],
+      "neon_uno_preview.png": [
+        1024,
+        1024
+      ],
+      "neon_uno_score.webp": [
+        1600,
+        908
+      ],
+      "neon_uno_victory.webp": [
+        1600,
+        908
+      ]
+    },
+    "rpg": {
+      "2DGame_code.webp": [
+        549,
+        367
+      ],
+      "2DGame_gameing.webp": [
+        549,
+        460
+      ],
+      "2DGame_gameover.webp": [
+        549,
+        456
+      ]
+    },
+    "subtitle": {
+      "SubtitleTool_p1.jpg": [
+        1892,
+        1412
+      ],
+      "SubtitleTool_p2.jpg": [
+        1840,
+        1446
+      ]
+    },
+    "task-discovery": {
+      "channels-fr.png": [
+        1720,
+        1490
+      ],
+      "channels-zh.png": [
+        1720,
+        1414
+      ],
+      "channels.png": [
+        1720,
+        1414
+      ],
+      "suggestions-new-fr.gif": [
+        1280,
+        800
+      ],
+      "suggestions-new-zh.gif": [
+        1280,
+        800
+      ],
+      "suggestions-new.gif": [
+        1280,
+        800
+      ],
+      "suggestions-quiet-fr.gif": [
+        1280,
+        800
+      ],
+      "suggestions-quiet-zh.gif": [
+        1280,
+        800
+      ],
+      "suggestions-quiet.gif": [
+        1280,
+        800
+      ],
+      "suggestions-row-fr.gif": [
+        1280,
+        800
+      ],
+      "suggestions-row-zh.gif": [
+        1280,
+        800
+      ],
+      "suggestions-row.gif": [
+        1280,
+        800
+      ]
+    },
+    "tb": {
+      "tb-ai-summary_briefing.png": [
+        1416,
+        1299
+      ],
+      "tb-ai-summary_main.png": [
+        1399,
+        1091
+      ],
+      "tb-ai-summary_setting.png": [
+        832,
+        1463
+      ]
+    },
+    "uiux": {
+      "StudentResidence_penpot.jpg": [
+        2188,
+        1492
+      ]
+    },
+    "unity": {
+      "studafe_editor.webp": [
+        1600,
+        850
+      ],
+      "studafe_info.webp": [
+        1299,
+        977
+      ],
+      "studafe_info_en.webp": [
+        1332,
+        978
+      ],
+      "studafe_info_fr.webp": [
+        1374,
+        993
+      ]
+    },
+    "web": {
+      "website.webp": [
+        432,
+        549
+      ],
+      "website_code.webp": [
+        549,
+        296
+      ]
+    }
+  }
+}

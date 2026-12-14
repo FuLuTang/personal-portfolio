@@ -67,8 +67,34 @@
                 if (slugs.length) return slugs;
             }
         } catch (_) { /* fall through */ }
-        return JSON.parse(await fetchText('content/projects/index.json'));
+        const { projects } = await loadIndex();
+        if (!projects.length) throw new Error('project index unavailable');
+        return projects;
     }
+
+    /* content/projects/index.json: { projects: [slug…], sizes: { slug: { "file.png": [w, h] } } }
+       (scripts/build-projects-index.py). An older plain array of slugs is still accepted. */
+    let index = null;
+    const loadIndex = () => (index = index || fetchText('content/projects/index.json')
+        .then((text) => {
+            const data = JSON.parse(text);
+            return Array.isArray(data) ? { projects: data, sizes: {} } : { projects: data.projects || [], sizes: data.sizes || {} };
+        })
+        .catch(() => ({ projects: [], sizes: {} })));
+
+    // pixel sizes of one project's images, keyed by the resolved src ("content/projects/<slug>/x.png")
+    async function sizes(slug) {
+        const own = (await loadIndex()).sizes[slug] || {};
+        const out = {};
+        Object.entries(own).forEach(([file, wh]) => { out[resolve(slug, file)] = wh; });
+        return out;
+    }
+
+    // ' width="w" height="h"' for an image src when its size is known (lets the browser reserve the space)
+    const dims = (sizeMap, src) => {
+        const wh = sizeMap && sizeMap[src];
+        return wh ? ` width="${wh[0]}" height="${wh[1]}"` : '';
+    };
 
     /* Loads one project: { slug, en, zh, fr } where each language is
        { meta, body } with missing fields filled from English. */
@@ -97,10 +123,19 @@
     }
 
     // rewrite relative <img src> inside rendered HTML without letting the browser fetch the wrong URL first
-    function fixPaths(slug, html) {
+    // and give each image its width/height when the index knows them
+    function fixPaths(slug, html, sizeMap) {
         const t = document.createElement('template');
         t.innerHTML = html;
-        t.content.querySelectorAll('img[src]').forEach((img) => img.setAttribute('src', resolve(slug, img.getAttribute('src'))));
+        t.content.querySelectorAll('img[src]').forEach((img) => {
+            const src = resolve(slug, img.getAttribute('src'));
+            img.setAttribute('src', src);
+            const wh = sizeMap && sizeMap[src];
+            if (wh && !img.hasAttribute('width')) {
+                img.setAttribute('width', wh[0]);
+                img.setAttribute('height', wh[1]);
+            }
+        });
         return t.innerHTML;
     }
 
@@ -108,5 +143,5 @@
     const tags = (v) => String(v || '').split(',').map((t) => t.trim()).filter(Boolean);
     const truthy = (v) => /^(true|yes|1)$/i.test(String(v || ''));
 
-    window.Projects = { LANGS, esc, parse, fetchText, listSlugs, loadProject, resolve, image, fixPaths, list, tags, truthy };
+    window.Projects = { LANGS, esc, parse, fetchText, listSlugs, loadProject, sizes, dims, resolve, image, fixPaths, list, tags, truthy };
 })();

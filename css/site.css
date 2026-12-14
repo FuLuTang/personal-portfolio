@@ -342,9 +342,18 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
 .ti[data-i="rag"] { --ci: var(--accent); }
 .ti[data-i="db"] { --ci: #336791; --ci-d: #6A9FD0; }
 .ti[data-i] { fill: var(--ci, currentColor); color: var(--ci, currentColor); }
-.marquee .ti[data-i], [data-theme="dark"] .ti[data-i] { fill: var(--ci-d, var(--ci, currentColor)); color: var(--ci-d, var(--ci, currentColor)); }
-.marquee .ti { opacity: 1; }
+/* --ci-d on dark grounds: page in dark theme, and the --ink strip / hovered skill pill in light theme.
+   In dark theme --ink turns light, so the strip and the hovered pill go back to --ci. */
+.marquee .ti[data-i], [data-theme="dark"] .ti[data-i],
 .rows dd > span:hover .ti[data-i] { fill: var(--ci-d, var(--ci, currentColor)); color: var(--ci-d, var(--ci, currentColor)); }
+[data-theme="dark"] .marquee .ti[data-i],
+[data-theme="dark"] .rows dd > span:hover .ti[data-i] { fill: var(--ci, currentColor); color: var(--ci, currentColor); }
+.marquee .ti { opacity: 1; }
+/* the agent / tool / RAG icons follow --accent; on the --ink strip and hovered pill use the accent of the opposite theme */
+.marquee .ti:is([data-i="agent"], [data-i="tool"], [data-i="rag"]),
+.rows dd > span:hover .ti:is([data-i="agent"], [data-i="tool"], [data-i="rag"]) { --ci: #8C9DFF; }
+[data-theme="dark"] .marquee .ti[data-i="agent"], [data-theme="dark"] .marquee .ti[data-i="tool"], [data-theme="dark"] .marquee .ti[data-i="rag"],
+[data-theme="dark"] .rows dd > span:hover .ti:is([data-i="agent"], [data-i="tool"], [data-i="rag"]) { --ci: #2B44E0; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- 8. facts strip ---------- */
@@ -428,6 +437,8 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
     font-family: var(--display); font-weight: 600;
     font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.12; letter-spacing: -0.02em;
 }
+/* "XR / Games / Embodied AI": a line may break after a slash, never inside a phrase */
+.focus__name .nw { white-space: nowrap; }
 .focus__sub { font-size: 0.78rem; line-height: 1.4; color: var(--ink-2); transition: color 0.3s; }
 .focus__card[aria-pressed="true"] .focus__sub { color: var(--on-ink-2); }
 
@@ -590,6 +601,16 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
     padding: 0.15rem 0.55rem; border-radius: 6px; background: var(--bg-2);
     font-family: var(--mono); font-size: 0.7rem; color: var(--ink-2);
 }
+
+/* early school projects: a low card, about half a tile high */
+.mini-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.6rem; }
+.card--mini { align-items: center; gap: 0.75rem; padding: 0.6rem 0.8rem 0.6rem 0.6rem; min-height: 0; }
+.card__mini-img { flex: none; width: 3.6rem; height: 3.6rem; border-radius: 8px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); }
+.card__mini-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card--mini .card__text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; padding: 0; }
+.card--mini .card__kind { font-size: 0.68rem; margin: 0; }
+.card--mini .card__title { font-size: 0.95rem; line-height: 1.25; margin: 0; }
+.card--mini .card__body { font-size: 0.78rem; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 
 .card--tile { flex-direction: column; overflow: hidden; }
 .card__thumb {

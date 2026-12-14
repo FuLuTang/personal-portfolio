@@ -1,12 +1,12 @@
 ---
 title: 房产管理数据库
 kind: 校内项目
-tags: SQLite, SQL, Data Modeling
+tags: SQLite, SQL, 数据建模
 facts:
   分类: 校内
-  技术栈: SQLite, SQL, Data Modeling
+  技术栈: SQLite, SQL, 数据建模
 gallery:
-  - ![Database Preview](db_cdm.webp)
+  - ![概念数据模型](db_cdm.webp)
 summary: 房产管理的概念数据模型与 SQL 实现。
 ---
 

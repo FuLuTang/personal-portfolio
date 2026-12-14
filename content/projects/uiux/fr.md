@@ -1,20 +1,20 @@
 ---
 title: Conception IHM/UX
 kind: Projet scolaire
-tags: Figma / Penpot, Personas, Prototyping
+tags: Figma / Penpot, Personas, Prototypage
 facts:
   Catégorie: Scolaire
   Technologies: Figma / Penpot
 gallery:
-  - ![UI/UX Design in Penpot](StudentResidence_penpot.jpg)
+  - ![Vue d'ensemble du prototype dans Penpot](StudentResidence_penpot.jpg)
 summary: Prototypage pour la gestion de résidences étudiantes (Personas, Figma / Penpot).
 ---
 
-J'ai réalisé le prototypage de l'interface utilisateur pour la gestion de résidences étudiantes. Ce processus a utilisé des méthodologies UX standard, y compris la création de Personas pour comprendre les besoins des utilisateurs, et l'utilisation de Figma / Penpot pour le prototypage haute fidélité.
+J'ai réalisé le prototypage de l'interface utilisateur pour la gestion de résidences étudiantes. Ce processus a utilisé des méthodologies UX standard, y compris la création de personas pour comprendre les besoins des utilisateurs, et l'utilisation de Figma / Penpot pour le prototypage haute fidélité.
 
-## Processus de Design
+## Processus de design
 
-- Recherche utilisateur & Définition des Personas.
+- Recherche utilisateur et définition des personas.
 - Wireframing et planification de la mise en page.
 - Prototype haute fidélité sur Figma / Penpot.
 

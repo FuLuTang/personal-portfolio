@@ -18,10 +18,11 @@ gallery:
 cover:
   - katamari_play.webp
   - katamari_editor.webp
-summary: A rolling-ball game you play in VR, inspired by Katamari Damacy: I designed it for comfort in VR and tuned the game feel against data from the original. The whole development is done by AI agents I direct, which drive Unity through MCP.
+summary: A rolling-ball game you play in VR, inspired by Katamari Damacy. I designed the architecture and the systems, made it comfortable in VR and tuned the game feel against values taken from the original; AI agents driving Unity through MCP speed up the implementation, and I review every change and test it in VR.
 points:
   - Built for VR: ride-the-ball view, a hint that follows your head, laser-pointer panels, comfort options
   - Game feel tuned from the original: dash, pickup sounds, item names
+  - My role: architecture, VR comfort, tuning and review; AI agents write most of the code
 ---
 
 A personal project: a rolling-ball game inspired by Katamari Damacy, made to be played in VR. You ride and push a ball; it picks up everything smaller than itself and keeps growing. What I care about is that it feels good in a headset, not just on a screen.
@@ -45,7 +46,7 @@ A duel mode for two players: shared score, eating the other ball, respawn. It wo
 
 ## How I build it
 
-I lead the project and make the design decisions; the code is written by AI agents I direct. I split the work between agents for research, implementation and Unity operation; they drive the Unity editor through MCP for Unity, and every change goes through automated compile and test checks before I try it in VR.
+My part is the architecture and the system design, the VR comfort choices, and working out the original game's values and tuning them until the game feels right. For the implementation I use AI agents that drive the Unity editor through MCP for Unity: most of the code is written by them, following my design. I review every change, and nothing is accepted before it compiles, passes the automated tests and works when I try it myself in a headset.
 
 ![Unity editor: the project in progress](katamari_editor.webp "The Unity editor during development. On the right, the MCP for Unity panel the AI agents use to drive the editor.")
 

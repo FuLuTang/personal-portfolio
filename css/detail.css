@@ -381,9 +381,16 @@
     text-align: center;
 }
 
+/* Mermaid wraps label text in <p>: keep the article's paragraph style off it, or the
+   labels grow taller than the boxes Mermaid measured for them and the last line is cut */
+.detail__md .detail__diagram p {
+    line-height: inherit;
+    color: inherit;
+}
+
 .detail__diagram svg {
     max-width: 100%;
-    max-height: 22rem;
+    max-height: 30rem;
     height: auto;
 }
 
@@ -412,6 +419,12 @@
     cursor: zoom-in;
 }
 
+/* size known from content/projects/index.json: same box as width:auto would give once loaded,
+   but reserved before the image arrives (no jump while a large GIF loads) */
+.detail__fig:not(.detail__fig--row) img[width] {
+    width: min(100%, var(--w), calc(min(70vh, 640px) * var(--ar)));
+}
+
 .detail__fig--row {
     display: flex;
     flex-wrap: wrap;
@@ -435,6 +448,7 @@
     font-size: 0.88rem;
     line-height: 1.55;
     color: var(--ink-2);
+    text-wrap: pretty;
 }
 
 /* --------------------------------------------------------------------------
@@ -484,6 +498,17 @@
     color: #F4EFE7;
     font-size: 0.85rem;
     text-align: center;
+}
+
+.lb__orig {
+    margin-left: 0.8rem;
+    color: inherit;
+    opacity: 0.75;
+    text-underline-offset: 3px;
+}
+
+.lb__orig:hover {
+    opacity: 1;
 }
 
 .lb__count {

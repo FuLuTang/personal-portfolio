@@ -8,9 +8,9 @@ facts:
   Technologies: C++, SDL2, SDL_image
   Période: octobre 2024 – janvier 2025
 gallery:
-  - ![Gameplay](2DGame_gameing.webp)
-  - ![Game Over Screen](2DGame_gameover.webp)
-  - ![Code Snippet](2DGame_code.webp)
+  - ![Partie en cours](2DGame_gameing.webp)
+  - ![Écran de défaite](2DGame_gameover.webp)
+  - ![Écran de victoire et code C++](2DGame_code.webp)
 summary: Projet de première année à deux, code écrit surtout par moi : sur une petite base SDL2 donnée par l'enseignant, j'ai conçu les formats du dictionnaire de tuiles et des niveaux, et écrit le jeu en C++ : déplacements et collisions, pièces, ennemis qui poursuivent, victoire et défaite.
 ---
 

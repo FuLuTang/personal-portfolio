@@ -1,7 +1,7 @@
 ---
 title: 邮件智能摘要助手 (AI Chatting Mail Summarizer)
 kind: 个人项目 · 已上架 Thunderbird 商店 · 2025
-tags: Thunderbird, JavaScript, AI Integration, AI Agent
+tags: Thunderbird, JavaScript, AI 集成, AI Agent
 facts:
   分类: 个人
   技术栈: JavaScript, Thunderbird WebExtension API, OpenAI 兼容接口
@@ -10,9 +10,9 @@ links:
   - [GitHub](https://github.com/FuLuTang/tb-ai-summary)
   - [Thunderbird 扩展商店](https://addons.thunderbird.net/thunderbird/addon/ai-chatting-mail-summarizer/)
 gallery:
-  - ![Main Interface](tb-ai-summary_main.png)
-  - ![Briefing Feature](tb-ai-summary_briefing.png)
-  - ![Settings Page](tb-ai-summary_setting.png)
+  - ![Thunderbird 中的扩展面板](tb-ai-summary_main.png)
+  - ![简报页](tb-ai-summary_briefing.png)
+  - ![设置页](tb-ai-summary_setting.png)
 summary: 已上架 Thunderbird 官方扩展商店的邮件 AI 摘要插件：单封摘要、紧急度评分、批量处理和简报；开发版加入了自己写的 ReAct 邮件助手。
 points:
   - 已上架商店：摘要、1–10 紧急度评分、限速批量处理、简报

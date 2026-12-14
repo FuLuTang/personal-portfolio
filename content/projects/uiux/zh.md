@@ -1,12 +1,12 @@
 ---
 title: UI/UX 设计
 kind: 校内项目
-tags: Figma / Penpot, Personas, Prototyping
+tags: Figma / Penpot, 用户画像, 原型设计
 facts:
   分类: 校内
   技术栈: Figma / Penpot
 gallery:
-  - ![UI/UX Design in Penpot](StudentResidence_penpot.jpg)
+  - ![Penpot 中的原型总览](StudentResidence_penpot.jpg)
 summary: 学生公寓管理界面原型设计，使用 Personas 和 Figma / Penpot。
 ---
 

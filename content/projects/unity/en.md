@@ -1,27 +1,50 @@
 ---
-title: 3D Scene Design (Unity)
+title: 3D scenes in Unity
+card_title: 3D scenes in Unity
 kind: Personal project · 2025
-tags: Unity, C#, VRChat
+tags: Unity, C#, UdonSharp, VRChat
 focus:                         # which "您关注哪个方面" views show this project; number = rank (1-3 = big card)
   all: 10
-  xr: 4
+  xr: 3
 facts:
   Category: Personal
-  Stack: Unity, C#
-  Status: Published on VRChat Creator Center
-plate: UNITY · C#
-card_title: 3D Scene Design
-summary: Interactive scene built with Unity and C#, published on VRChat.
+  Stack: Unity 2022.3, UdonSharp (C#), ProBuilder, Bakery
+  Platform: VRChat, PC and Android (Quest)
+  Status: Studafé public since March 2025, 127 versions
+links:
+  - [Open in VRChat](https://vrchat.com/home/world/wrld_2cc06f34-50f9-43e0-9662-96e1aa8cf278)
+  - [GitHub](https://github.com/FuLuTang/Studafe)
+stats:
+  - 4,700+ | visits to Studafé | users
+  - 95 | favourites | star
+  - 127 | published versions | check
+gallery:
+  - ![Studafé in the Unity editor](studafe_editor.webp)
+  - ![World page: visits, favourites, versions](studafe_info_en.webp)
+cover:
+  - studafe_editor.webp
+  - studafe_info_en.webp
+summary: My Unity work outside school: VRChat worlds and avatars. The main one, Studafé, is a public study café with synced video players; 4,700+ visits and 127 versions since March 2025.
 ---
 
-I created an interactive scene in Unity; the interaction logic is written in C#. The project was published on the VRChat Creator Center.
+My Unity experience outside school: worlds and avatars for VRChat, built in Unity with UdonSharp (C#) for the interactive parts.
 
-## Details
+## Studafé, a study café on VRChat
 
-- Interactive Scene Design.
-- C# Scripting for logic.
+A public world: a quiet café where people come to study, watch videos together or just stay. The theme is the Leblanc café from the game Persona 5.
 
-<!-- TODO 截图占位（不显示）：
-  1. VRChat 世界地图「STUDAFE」：全景 1 张 + 有代表性的角落 1–2 张（Unity 场景视图或游戏内）。
-  2. 自制 avatar：每个 1 张正面展示图，可加 Unity 里的骨骼/材质设置截图 1 张。
-  拿到后用 ![说明](文件名 "图注") 插到对应小节，并补上 gallery/cover。 -->
+![Studafé in the Unity editor](studafe_editor.webp "The world in the Unity editor: the café, lights, video players and interactive objects in the hierarchy on the left.")
+
+### What I built
+
+- **The space**: the café on two floors, the street outside, lights and rain effects; extra pieces modelled with ProBuilder, lighting baked with Bakery so it stays light enough for Android (Quest) headsets.
+- **Studying together**: several video players synced for everyone in the room, background music, a clock, pens to write in the air, and soundproof areas where you only hear the people next to you.
+- **Small games and details**: spin the bottle, a bottle toss game, a join log and a welcome alert, written or set up with UdonSharp (C#) and shared VRChat tools.
+
+### What it taught me
+
+Making a 3D space that people actually come back to: keeping it light enough to run on a standalone headset, placing things so they are easy to use in VR, and improving it version after version (127 so far).
+
+![World page: visits, favourites, versions](studafe_info_en.webp "The world's page: 4,702 visits, 95 favourites, public since March 2025, version 127.")
+
+<!-- TODO：之后补 avatar 小节（每个 avatar 1 张展示图，可加 Unity 里骨骼/材质设置截图）。 -->

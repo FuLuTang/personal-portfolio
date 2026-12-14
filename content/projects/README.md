@@ -14,7 +14,7 @@ content/projects/<项目名>/
 
 `<项目名>` 只能用小写字母、数字和 `-`，它就是详情页地址 `project.html?p=<项目名>`。
 
-推送到 main 后，GitHub Action「Update project index」会自动更新 `index.json`（线上首页靠它知道有哪些项目）。本地用 `python -m http.server` 打开时不需要它，新文件夹会被直接识别。
+推送到 main 后，GitHub Action「Update project index」会自动更新 `index.json`：线上首页靠它知道有哪些项目；它还记录每张图片的宽高，页面据此给图片预留位置，大图或 GIF 加载时页面不会跳动。本地用 `python -m http.server` 打开时，新文件夹会被直接识别；加了新图片想在本地也预留尺寸，就手动跑一次 `python3 scripts/build-projects-index.py`。
 
 ## 图片放在哪里，就在哪里显示
 

@@ -30,10 +30,10 @@
     }
 
     /* ---------- media ---------- */
-    function stack(images, size) {
+    function stack(images, size, sizeMap) {
         if (!images.length) return '';
         const imgs = images.map(({ alt, src }) =>
-            `<img class="stack__img" src="${P.esc(src)}" alt="${P.esc(alt)}" loading="lazy" decoding="async">`).join('');
+            `<img class="stack__img" src="${P.esc(src)}" alt="${P.esc(alt)}"${P.dims(sizeMap, src)} loading="lazy" decoding="async">`).join('');
         const ticks = images.length > 1
             ? `<span class="stack__ticks" aria-hidden="true">${images.map(() => '<i></i>').join('')}</span>`
             : '';
@@ -93,7 +93,7 @@
         // a project without screenshots (or a flow diagram) gets a text-only card:
         // no placeholder picture
         if (big) {
-            const media = pics.length ? stack(pics, 'feature')
+            const media = pics.length ? stack(pics, 'feature', project.sizes)
                 : flowCols.length ? flow(flowCols, meta.flow_arrows) : '';
             return `<a class="card card--big${media ? '' : ' card--text'}${i % 2 ? ' is-flipped' : ''}" ${attrs}>
                 ${media ? `<div class="card__media">${media}</div>` : ''}
@@ -101,8 +101,20 @@
                 <span class="corners" aria-hidden="true"></span>
             </a>`;
         }
+        // early school projects (compact: true): a low card, half a tile high
+        if (P.truthy(meta.compact)) {
+            const first = pics[0];
+            return `<a class="card card--mini" ${attrs}>
+            ${first ? `<span class="card__mini-img"><img src="${P.esc(first.src)}" alt="" loading="lazy" decoding="async"></span>` : ''}
+            <span class="card__text">
+                <span class="card__kind">${tri(project, (m) => inline(m.kind))}</span>
+                <span class="card__title">${tri(project, title)}</span>
+                <span class="card__body">${tri(project, (m) => inline(m.summary))}</span>
+            </span>
+        </a>`;
+        }
         return `<a class="card card--tile" ${attrs}>
-            ${pics.length ? `<div class="card__thumb">${stack(pics, 'thumb')}</div>` : ''}
+            ${pics.length ? `<div class="card__thumb">${stack(pics, 'thumb', project.sizes)}</div>` : ''}
             <div class="card__text">${text}</div>
             <span class="corners" aria-hidden="true"></span>
         </a>`;
@@ -187,7 +199,8 @@
     /* ---------- page ---------- */
     let loaded = null;
     const load = () => (loaded = loaded || P.listSlugs()
-        .then((slugs) => Promise.all(slugs.map((s) => P.loadProject(s).catch(() => null))))
+        .then((slugs) => Promise.all(slugs.map((s) => Promise.all([P.loadProject(s), P.sizes(s)])
+            .then(([p, sizes]) => Object.assign(p, { sizes })).catch(() => null))))
         .then((list) => list.filter(Boolean)));
 
     async function render(focus) {
@@ -204,7 +217,10 @@
             const big = projects.filter((x) => x.rank <= BIG).map((x) => x.p);
             const rest = projects.filter((x) => x.rank > BIG).map((x) => x.p);
             featuredList.innerHTML = big.map((p, i) => card(p, i, true)).join('');
-            otherList.innerHTML = rest.map((p, i) => card(p, big.length + i, false)).join('');
+            const mini = rest.filter((p) => P.truthy(p.en.meta.compact));
+            const tiles = rest.filter((p) => !P.truthy(p.en.meta.compact));
+            otherList.innerHTML = tiles.map((p, i) => card(p, big.length + i, false)).join('')
+                + (mini.length ? `<div class="mini-list">${mini.map((p, i) => card(p, big.length + tiles.length + i, false)).join('')}</div>` : '');
             bindStacks(grid);
         } catch (_) {
             featuredList.innerHTML = P.LANGS.map(([, cls], i) =>

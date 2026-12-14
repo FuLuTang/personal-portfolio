@@ -58,6 +58,12 @@
             const fig = document.createElement('figure');
             fig.className = imgs.length > 1 ? 'detail__fig detail__fig--row' : 'detail__fig';
             imgs.forEach((img) => fig.appendChild(img));
+            // known size -> reserve the box before the image loads (css/detail.css .detail__fig img[width])
+            imgs.forEach((img) => {
+                const w = Number(img.getAttribute('width'));
+                const h = Number(img.getAttribute('height'));
+                if (w && h) img.style.cssText += `--w:${w}px;--ar:${(w / h).toFixed(4)};`;
+            });
             const caption = imgs.map((img) => img.getAttribute('title') || '').filter(Boolean).join(' · ');
             imgs.forEach((img) => img.removeAttribute('title'));
             if (caption) {
@@ -70,15 +76,15 @@
         return t.innerHTML;
     }
 
-    function render(slug, lang, cls, { meta, body }) {
+    function render(slug, lang, cls, { meta, body }, sizeMap) {
         const ui = UI[lang];
         const facts = Array.isArray(meta.facts) ? meta.facts.filter(Array.isArray) : [];
         const links = P.list(meta.links).map((l) => l.match(/^\[(.+)\]\((.+)\)$/)).filter(Boolean);
-        const article = figures(P.fixPaths(slug, marked.parse(body)));
+        const article = figures(P.fixPaths(slug, marked.parse(body), sizeMap));
         const placed = new Set([...article.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]));
         const shots = P.list(meta.gallery).map((g) => P.image(slug, g)).filter(({ src }) => !placed.has(src));
 
-        const gallery = shots.map(({ alt, src }, i) => `<img class="detail__shot" src="${P.esc(src)}" alt="${P.esc(alt)}"${i ? ' loading="lazy"' : ''}>`).join('');
+        const gallery = shots.map(({ alt, src }, i) => `<img class="detail__shot" src="${P.esc(src)}" alt="${P.esc(alt)}"${P.dims(sizeMap, src)}${i ? ' loading="lazy"' : ''}>`).join('');
         // a project without screenshots shows no gallery (the old striped "plate" carried no information)
         const showGallery = shots.length > 0;
         const numbers = stats(meta);
@@ -125,6 +131,11 @@
         const blocks = root.querySelectorAll('[data-mermaid]');
         if (!blocks.length) return;
         mermaidLib = mermaidLib || (await import(MERMAID)).default;
+        // Mermaid sizes each box from the text it measures; measuring with the fallback font and
+        // drawing with Inter later cuts off the last line of wrapped labels, so wait for Inter (max 3 s)
+        if (document.fonts && document.fonts.load) {
+            await Promise.race([document.fonts.load('16px Inter').catch(() => null), new Promise((r) => setTimeout(r, 3000))]);
+        }
         const dark = document.documentElement.dataset.theme === 'dark';
         mermaidLib.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Inter, system-ui, sans-serif' });
         const run = ++mermaidRun;
@@ -156,8 +167,8 @@
         if (!/^[a-z0-9-]+$/.test(slug)) { location.replace('index.html#work'); return; }
 
         try {
-            const project = await P.loadProject(slug);
-            root.innerHTML = P.LANGS.map(([lang, cls]) => render(slug, lang, cls, project[lang])).join('');
+            const [project, sizeMap] = await Promise.all([P.loadProject(slug), P.sizes(slug)]);
+            root.innerHTML = P.LANGS.map(([lang, cls]) => render(slug, lang, cls, project[lang], sizeMap)).join('');
 
             // per-language tab titles, then re-apply the current language so lang.js picks them up
             P.LANGS.forEach(([lang]) => {
