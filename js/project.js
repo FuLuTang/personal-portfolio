@@ -19,9 +19,9 @@
     const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
 
     const UI = {
-        en: { info: 'Project info', gallery: 'Project gallery', all: '← All projects', contact: 'Get in touch', missing: 'This project page could not be loaded.' },
-        zh: { info: '项目信息', gallery: '项目展示', all: '← 全部项目', contact: '联系我', missing: '项目详情加载失败。' },
-        fr: { info: 'Fiche projet', gallery: 'Galerie du projet', all: '← Tous les projets', contact: 'Me contacter', missing: 'Impossible de charger ce projet.' },
+        en: { info: 'Project info', gallery: 'Project gallery', all: '← All projects', contact: 'Get in touch', missing: 'Loading failed. Please open this page in a browser app.' },
+        zh: { info: '项目信息', gallery: '项目展示', all: '← 全部项目', contact: '联系我', missing: '加载出现问题，请在浏览器 App 中打开。' },
+        fr: { info: 'Fiche projet', gallery: 'Galerie du projet', all: '← Tous les projets', contact: 'Me contacter', missing: 'Problème de chargement. Ouvrez cette page dans une app de navigateur.' },
     };
 
     const inline = (s) => marked.parseInline(String(s || ''));

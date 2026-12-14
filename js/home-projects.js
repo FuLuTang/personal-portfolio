@@ -234,7 +234,7 @@
             bindStacks(grid);
         } catch (_) {
             featuredList.innerHTML = P.LANGS.map(([, cls], i) =>
-                `<p class="${cls}">${['Projects could not be loaded.', '项目加载失败。', 'Impossible de charger les projets.'][i]}</p>`).join('');
+                `<p class="${cls}">${['Loading failed. Please open this page in a browser app.', '加载出现问题，请在浏览器 App 中打开。', 'Problème de chargement. Ouvrez cette page dans une app de navigateur.'][i]}</p>`).join('');
             otherList.innerHTML = '';
         }
         grid.removeAttribute('aria-busy');
