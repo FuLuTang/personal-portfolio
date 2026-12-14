@@ -613,6 +613,8 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
 .card--mini .card__body { font-size: 0.78rem; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 
 .card--tile { flex-direction: column; overflow: hidden; }
+/* per-language photo stacks fill the same box as a single stack */
+.stack-lang { height: 100%; width: 100%; }
 .card__thumb {
     height: 11rem; padding: 0.5rem;
     background: var(--bg-2);

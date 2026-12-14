@@ -15,6 +15,10 @@ gallery:
   - ![已有对话里的推荐行](suggestions-row-zh.gif)
   - ![没有要做的事时保持安静](suggestions-quiet-zh.gif)
   - ![渠道面板](channels-zh.png)
+cover:
+  - suggestions-new-zh.gif
+  - channels-zh.png
+  - suggestions-quiet-zh.gif
 summary: 给 Agent 应用写的插件：盯着邮件、Moodle、GitHub 等渠道，在输入框上方推荐最值得做的 3 件事。
 points:
   - 每个渠道用不调模型的脚本检查，有变化才唤醒 Agent

@@ -15,6 +15,10 @@ gallery:
   - ![Suggestions dans une conversation existante](suggestions-row-fr.gif)
   - ![État calme quand il n'y a rien à faire](suggestions-quiet-fr.gif)
   - ![Panneau des canaux](channels-fr.png)
+cover:
+  - suggestions-new-fr.gif
+  - channels-fr.png
+  - suggestions-quiet-fr.gif
 summary: Un plugin pour une application d'agents : il surveille mes mails, Moodle, GitHub et d'autres canaux, et propose les 3 tâches les plus utiles au-dessus de la zone de saisie.
 points:
   - Des scripts sans modèle vérifient chaque canal ; un agent n'est réveillé qu'en cas de changement

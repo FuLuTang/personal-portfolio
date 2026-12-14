@@ -52,8 +52,9 @@
         return `<div class="flow" aria-hidden="true">${cols.join(arrow)}</div>`;
     }
 
-    function images(project) {
-        const meta = project.en.meta;
+    // cover (or gallery) of one language; zh / fr fall back to the English list
+    function images(project, lang = 'en') {
+        const meta = project[lang].meta;
         const cover = P.list(meta.cover);
         const gallery = P.list(meta.gallery).map((g) => P.image(project.slug, g));
         if (!cover.length) return gallery;
@@ -62,6 +63,15 @@
             const match = gallery.find((g) => g.src === img.src);
             return { src: img.src, alt: img.alt || (match && match.alt) || '' };
         });
+    }
+
+    // one photo stack, or one per language when a language has its own pictures
+    // (e.g. screenshots of the interface in that language); hidden ones load lazily
+    function media(project, size) {
+        const per = P.LANGS.map(([lang, cls]) => ({ cls, pics: images(project, lang) }));
+        const key = (pics) => pics.map((x) => x.src).join('|');
+        if (per.every((x) => key(x.pics) === key(per[0].pics))) return stack(per[0].pics, size, project.sizes);
+        return per.map(({ cls, pics }) => `<div class="stack-lang ${cls}">${stack(pics, size, project.sizes)}</div>`).join('');
     }
 
     /* ---------- cards ---------- */
@@ -93,10 +103,10 @@
         // a project without screenshots (or a flow diagram) gets a text-only card:
         // no placeholder picture
         if (big) {
-            const media = pics.length ? stack(pics, 'feature', project.sizes)
+            const box = pics.length ? media(project, 'feature')
                 : flowCols.length ? flow(flowCols, meta.flow_arrows) : '';
-            return `<a class="card card--big${media ? '' : ' card--text'}${i % 2 ? ' is-flipped' : ''}" ${attrs}>
-                ${media ? `<div class="card__media">${media}</div>` : ''}
+            return `<a class="card card--big${box ? '' : ' card--text'}${i % 2 ? ' is-flipped' : ''}" ${attrs}>
+                ${box ? `<div class="card__media">${box}</div>` : ''}
                 <div class="card__text">${text}</div>
                 <span class="corners" aria-hidden="true"></span>
             </a>`;
@@ -114,7 +124,7 @@
         </a>`;
         }
         return `<a class="card card--tile" ${attrs}>
-            ${pics.length ? `<div class="card__thumb">${stack(pics, 'thumb', project.sizes)}</div>` : ''}
+            ${pics.length ? `<div class="card__thumb">${media(project, 'thumb')}</div>` : ''}
             <div class="card__text">${text}</div>
             <span class="corners" aria-hidden="true"></span>
         </a>`;

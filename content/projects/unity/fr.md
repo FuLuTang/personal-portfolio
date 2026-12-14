@@ -18,6 +18,9 @@ stats:
 gallery:
   - ![Studafé dans l'éditeur Unity](studafe_editor.webp)
   - ![Page du monde : visites, favoris, versions](studafe_info_fr.webp)
+cover:
+  - studafe_editor.webp
+  - studafe_info_fr.webp
 summary: Mes projets Unity en dehors de l'école : mondes et avatars VRChat. Le principal, Studafé, est un café public pour étudier avec des lecteurs vidéo synchronisés ; 4 700+ visites et 127 versions depuis mars 2025.
 ---
 

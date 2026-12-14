@@ -18,6 +18,9 @@ stats:
 gallery:
   - ![Unity 编辑器里的 Studafé](studafe_editor.webp)
   - ![世界页面：访问、收藏、版本](studafe_info.webp)
+cover:
+  - studafe_editor.webp
+  - studafe_info.webp
 summary: 课外的 Unity 作品：VRChat 世界和 avatar。主要作品 Studafé 是一个公开的学习咖啡厅，带同步播放器；2025 年 3 月上线以来 4700+ 访问、更新 127 个版本。
 ---
 
