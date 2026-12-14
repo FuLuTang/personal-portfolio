@@ -341,10 +341,10 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
 .ti[data-i="tool"] { --ci: var(--accent); }
 .ti[data-i="rag"] { --ci: var(--accent); }
 .ti[data-i="db"] { --ci: #336791; --ci-d: #6A9FD0; }
-.ti[data-i] { fill: var(--ci, currentColor); }
-.marquee .ti[data-i], [data-theme="dark"] .ti[data-i] { fill: var(--ci-d, var(--ci, currentColor)); }
+.ti[data-i] { fill: var(--ci, currentColor); color: var(--ci, currentColor); }
+.marquee .ti[data-i], [data-theme="dark"] .ti[data-i] { fill: var(--ci-d, var(--ci, currentColor)); color: var(--ci-d, var(--ci, currentColor)); }
 .marquee .ti { opacity: 1; }
-.rows dd > span:hover .ti[data-i] { fill: var(--ci-d, var(--ci, currentColor)); }
+.rows dd > span:hover .ti[data-i] { fill: var(--ci-d, var(--ci, currentColor)); color: var(--ci-d, var(--ci, currentColor)); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- 8. facts strip ---------- */
