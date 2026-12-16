@@ -219,7 +219,7 @@
         'Python': 'python', 'FastAPI': 'fastapi', 'Pandas': 'pandas', 'Node.js': 'nodedotjs', 'Socket.io': 'socketdotio',
         'Vue 3': 'vuedotjs', 'Vite': 'vite', 'JavaScript': 'javascript', 'Electron': 'electron', 'SwiftUI': 'swift',
         'Unity': 'unity', 'Unity (C#)': 'unity', 'C++': 'cplusplus', 'C++ / SDL2': 'cplusplus', 'Java': 'openjdk',
-        'PHP': 'php', 'SQL': 'db', 'PL/SQL': 'db', 'SQLite': 'sqlite', 'DuckDB': 'duckdb', 'Linux': 'linux',
+        'PHP': 'php', 'PHP (basics)': 'php', 'C / C++ (basics)': 'cplusplus', 'SQL': 'db', 'PL/SQL': 'db', 'SQLite': 'sqlite', 'DuckDB': 'duckdb', 'Linux': 'linux',
         'Nginx': 'nginx', 'Git': 'git', 'MCP': 'modelcontextprotocol', 'Agents': 'agent', 'Tool calling': 'tool',
         'RAG': 'rag', '.NET': 'dotnet', 'HTML / CSS': 'html5', 'Thunderbird add-on': 'thunderbird',
         'VRChat worlds & avatars': 'vrchat', 'UdonSharp': 'vrchat', 'Agent evaluation': 'agent',
