@@ -12,7 +12,6 @@
     const tri = ([en, zh, fr]) =>
         `<span class="lang-en">${en}</span><span class="lang-cn">${zh}</span><span class="lang-fr">${fr}</span>`;
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const fmtCompact = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n));
 
     const STATE = {
         open: 'Open', merged: 'Merged', closed: 'Closed', issueOpen: 'Open issue', issueClosed: 'Closed issue',
@@ -47,7 +46,7 @@
     }
 
     function applyDownloadCount(el, total) {
-        el.textContent = fmtCompact(total);
+        el.textContent = String(total);
         el.title = total.toLocaleString('en-US');
     }
 
@@ -91,7 +90,7 @@
         const numbers = {
             merged,
             mergeRate: decided ? `${Math.round((merged / decided) * 100)}%` : '–',
-            downloads: typeof data.downloads === 'number' ? fmtCompact(data.downloads) : '–',
+            downloads: typeof data.downloads === 'number' ? String(data.downloads) : '–',
             activeDays: typeof data.activeDays === 'number' ? data.activeDays : '–',
         };
 
