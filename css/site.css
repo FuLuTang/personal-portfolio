@@ -669,7 +669,11 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
 }
 .gh__stats { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
 .gh__head { padding: 1.1rem 1.1rem 1rem; border-bottom: 1px solid var(--line); }
-.gh__title { font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 1.75vw, 1.4rem); line-height: 1.1; letter-spacing: -0.03em; }
+.gh__title { font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 1.75vw, 1.4rem); line-height: 1.15; letter-spacing: -0.03em; }
+.gh__link { color: inherit; text-decoration: underline dashed; text-decoration-color: var(--ink-3); text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; transition: color 0.2s, text-decoration-color 0.2s; }
+.gh__link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.gh__arr { display: inline-block; margin-left: 0.08em; font-size: 0.72em; font-weight: 400; color: var(--ink-3); transition: color 0.2s, transform 0.2s var(--ease); }
+.gh__link:hover .gh__arr { color: var(--accent); transform: translate(1px, -1px); }
 .gh__grid { display: grid; grid-template-columns: 1fr 1fr; }
 .gh__stat { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; }
 .gh__stat:nth-child(odd) { border-right: 1px solid var(--line); }
@@ -686,7 +690,7 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
    y 0-15, the squares in x 27-663 (53 weeks x 12px). Only the squares are shown;
    the month names above are HTML (js/contrib.js), positioned on the same 636px grid. */
 .gh__months { position: relative; display: block; height: 1rem; margin-bottom: 0.2rem; font-family: var(--mono); font-size: 0.62rem; color: var(--ink-3); }
-.gh__months span { position: absolute; top: 0; white-space: nowrap; }
+.gh__months > span { position: absolute; top: 0; white-space: nowrap; }
 .gh__cal { display: block; aspect-ratio: 636 / 89; overflow: hidden; }
 .gh__cal img { display: block; max-width: none; width: calc(663 / 636 * 100%); margin: calc(-15 / 636 * 100%) 0 0 calc(-27 / 636 * 100%); }
 [data-theme="dark"] .gh__chart img { filter: invert(0.88) hue-rotate(180deg); }
@@ -731,7 +735,7 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
     .gh__row { grid-template-columns: 3.6rem 16px minmax(0, 1fr); }
     .gh__row::before { left: calc(3.6rem + 0.7rem + 7px); }
     .gh-kind, .gh-repo { display: none; }
-    .gh__months span:nth-child(2n) { display: none; }   /* every other month, or the names collide */
+    .gh__months > span:nth-child(2n) { display: none; }   /* every other month, or the names collide */
 }
 
 /* ---------- 14. footer ---------- */
