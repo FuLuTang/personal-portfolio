@@ -107,9 +107,9 @@
         const note = root.querySelector('[data-gh-note]');
         if (note) {
             note.innerHTML = tri([
-                `${merged} of ${decided} closed external PRs merged (${open} open) across ${mergedRepos} repos; release asset downloads only; active days match the calendar.`,
-                `外部 PR ${merged}/${decided} 已结案合并（${open} 待审），分布于 ${mergedRepos} 个仓库；下载仅计 Release 附件；活跃天口径同日历图。`,
-                `${merged} PR externes fusionnées sur ${decided} closes (${open} en cours) dans ${mergedRepos} dépôts ; téléchargements des releases uniquement ; jours actifs comme le calendrier.`,
+                `${merged} of ${decided} decided external PRs accepted (${open} open) across ${mergedRepos} repos; release asset downloads only; active days match the calendar.`,
+                `外部 PR ${merged}/${decided} 被接受（${open} 待审），分布于 ${mergedRepos} 个仓库；下载仅计 Release 附件；活跃天口径同日历图。`,
+                `${merged} PR externes acceptées sur ${decided} closes (${open} en cours) dans ${mergedRepos} dépôts ; téléchargements de releases uniquement ; jours actifs comme le calendrier.`,
             ]);
         }
 
