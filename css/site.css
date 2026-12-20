@@ -714,7 +714,7 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
 .gh__year { padding: 0.55rem 0 0.25rem; }
 .gh__year span { font-family: var(--display); font-size: 1.45rem; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
 .gh-date { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-3); white-space: nowrap; text-align: right; }
-.gh-ico { position: relative; display: block; width: 16px; height: 16px; fill: currentColor; background: var(--surface); box-shadow: 0 0 0 3px var(--surface); border-radius: 50%; }
+.gh-ico { position: relative; display: block; width: 16px; height: 16px; fill: currentColor; }
 .gh-ico--open, .gh-ico--issueOpen { color: var(--g-open); }
 .gh-ico--merged, .gh-ico--issueClosed { color: var(--g-merged); }
 .gh-ico--closed { color: var(--g-closed); }
