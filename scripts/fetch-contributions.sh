@@ -38,6 +38,37 @@ search() {
 # drop the excluded repositories
 keep() { jq -c --argjson skip "$EXCLUDE_REPOS" '[.[] | select(.repo as $r | $skip | index($r) | not)]'; }
 
+# Drop unmerged PRs whose latest ClosedEvent actor is USER_NAME (self-closed /
+# withdrawn / duplicate PRs).
+drop_self_closed_prs() {
+  local input out="[]" item repo owner name num actor
+  input="$(cat)"
+  while IFS= read -r item; do
+    if [ "$(printf '%s' "$item" | jq -r '.state')" = "closed" ]; then
+      repo="$(printf '%s' "$item" | jq -r '.repo')"
+      owner="${repo%%/*}"
+      name="${repo#*/}"
+      num="$(printf '%s' "$item" | jq -r '.number')"
+      actor="$(gh api graphql \
+        -f owner="$owner" -f name="$name" -F num="$num" \
+        -f query='query($owner: String!, $name: String!, $num: Int!) {
+          repository(owner: $owner, name: $name) {
+            pullRequest(number: $num) {
+              timelineItems(itemTypes: [CLOSED_EVENT], last: 1) {
+                nodes { ... on ClosedEvent { actor { login } } }
+              }
+            }
+          }
+        }' --jq '.data.repository.pullRequest.timelineItems.nodes[0].actor.login // ""')"
+      if [ "$(printf '%s' "$actor" | tr '[:upper:]' '[:lower:]')" = "$(printf '%s' "$USER_NAME" | tr '[:upper:]' '[:lower:]')" ]; then
+        continue
+      fi
+    fi
+    out="$(jq -c --argjson it "$item" '. + [$it]' <<<"$out")"
+  done < <(printf '%s' "$input" | jq -c '.[]')
+  printf '%s\n' "$out"
+}
+
 # Release download stats across all public owned repositories (works with the
 # default GITHUB_TOKEN in Actions). Step 1 finds repos that have at least one
 # release via a lightweight GraphQL query; Step 2 paginates each repo's REST
@@ -100,7 +131,7 @@ print(sum(1 for _, l in win if l != "0"))
   fi
 }
 
-prs="$(search pr | keep)"
+prs="$(search pr | keep | drop_self_closed_prs)"
 issues="$(search issue | keep)"
 rel_json="$(release_stats)"
 downloads="$(printf '%s' "$rel_json" | jq -r '.downloads')"
