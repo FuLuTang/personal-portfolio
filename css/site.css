@@ -727,6 +727,8 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
 @media (max-width: 760px) {
     .gh { grid-template-columns: 1fr; }
     .gh__stats { border-right: 0; border-bottom: 1px solid var(--line); }
+    .gh__head { padding: 0.85rem 0.9rem; }
+    .gh__title br { display: none; }
     .gh__grid { grid-template-columns: repeat(4, 1fr); }
     .gh__stat { padding: 0.75rem 0.9rem; border-bottom: 0 !important; border-right: 1px solid var(--line); }
     .gh__stat:last-child { border-right: 0; }
