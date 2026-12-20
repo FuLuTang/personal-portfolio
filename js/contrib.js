@@ -1,14 +1,18 @@
-/* GitHub contributions block on the home page: fills the four numbers and the
-   activity log from data/contributions.json (refreshed daily by
-   .github/workflows/contributions.yml). No request goes to the GitHub API from
-   the visitor's browser. The log is one line per PR / issue, newest first,
-   grouped by year; dates show month + day in the page's language. */
+/* GitHub contributions block on the home page: fills the four numbers, the
+   footnote, and the activity log from data/contributions.json (refreshed daily
+   by .github/workflows/contributions.yml). Release download counts are also
+   refreshed silently from GitHub's public REST API (with a 10-minute
+   localStorage cache and graceful fallback to the JSON snapshot). */
 (() => {
     'use strict';
+
+    const DL_CACHE_KEY = 'gh_dl_cache_v1';
+    const DL_CACHE_TTL = 10 * 60 * 1000;
 
     const tri = ([en, zh, fr]) =>
         `<span class="lang-en">${en}</span><span class="lang-cn">${zh}</span><span class="lang-fr">${fr}</span>`;
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtCompact = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n));
 
     const STATE = {
         open: 'Open', merged: 'Merged', closed: 'Closed', issueOpen: 'Open issue', issueClosed: 'Closed issue',
@@ -42,18 +46,74 @@
         </div>`;
     }
 
+    function applyDownloadCount(el, total) {
+        el.textContent = fmtCompact(total);
+        el.title = total.toLocaleString('en-US');
+    }
+
+    function refreshDownloads(el, repos) {
+        if (!el || !Array.isArray(repos) || !repos.length || !window.fetch) return;
+        const reposKey = repos.join(',');
+        try {
+            const cached = JSON.parse(localStorage.getItem(DL_CACHE_KEY) || 'null');
+            if (cached && cached.reposKey === reposKey && typeof cached.total === 'number' && Date.now() - cached.ts < DL_CACHE_TTL) {
+                applyDownloadCount(el, cached.total);
+                return;
+            }
+        } catch { /* ignore storage errors */ }
+
+        Promise.all(repos.map((repo) =>
+            fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
+                headers: { Accept: 'application/vnd.github+json' },
+            }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        )).then((lists) => {
+            const total = lists.flat().reduce((sum, rel) =>
+                sum + (rel.assets || []).reduce((s, a) => s + (a.download_count || 0), 0), 0);
+            if (!Number.isFinite(total)) return;
+            applyDownloadCount(el, total);
+            try {
+                localStorage.setItem(DL_CACHE_KEY, JSON.stringify({ ts: Date.now(), reposKey, total }));
+            } catch { /* ignore storage errors */ }
+        }).catch(() => { /* keep snapshot count silently */ });
+    }
+
     function render(root, data) {
         const prs = (data.prs || []).map((p) => ({ ...p, kind: 'pr' }));
         const issues = (data.issues || []).map((i) => ({ ...i, kind: 'issue' }));
         const all = [...prs, ...issues].sort((a, b) => b.created.localeCompare(a.created));
+
+        const merged = prs.filter((p) => p.state === 'merged').length;
+        const closed = prs.filter((p) => p.state === 'closed').length;
+        const open = prs.filter((p) => p.state === 'open').length;
+        const decided = merged + closed;
+        const mergedRepos = new Set(prs.filter((p) => p.state === 'merged').map((p) => p.repo)).size;
+
         const numbers = {
-            prs: prs.length,
-            merged: prs.filter((p) => p.state === 'merged').length,
-            repos: new Set(all.map((p) => p.repo)).size,
-            issues: issues.length,
+            merged,
+            mergeRate: decided ? `${Math.round((merged / decided) * 100)}%` : '–',
+            downloads: typeof data.downloads === 'number' ? fmtCompact(data.downloads) : '–',
+            activeDays: typeof data.activeDays === 'number' ? data.activeDays : '–',
         };
 
-        root.querySelectorAll('[data-gh-n]').forEach((el) => { el.textContent = numbers[el.dataset.ghN]; });
+        root.querySelectorAll('[data-gh-n]').forEach((el) => {
+            const key = el.dataset.ghN;
+            el.textContent = numbers[key];
+            if (key === 'downloads' && typeof data.downloads === 'number') {
+                el.title = data.downloads.toLocaleString('en-US');
+            } else if (key === 'mergeRate' && decided) {
+                el.title = `${merged}/${decided}`;
+            }
+        });
+
+        const note = root.querySelector('[data-gh-note]');
+        if (note) {
+            note.innerHTML = tri([
+                `${merged} of ${decided} closed external PRs merged (${open} open) across ${mergedRepos} repos; active days match the calendar.`,
+                `外部 PR ${merged}/${decided} 已结案合并（${open} 待审），分布于 ${mergedRepos} 个仓库；活跃天口径同右侧日历图。`,
+                `${merged} PR externes fusionnées sur ${decided} closes (${open} en cours) dans ${mergedRepos} dépôts ; jours actifs comme le calendrier.`,
+            ]);
+        }
+
         root.querySelector('[data-gh-updated]').innerHTML = `${tri(['Updated', '更新于', 'Mis à jour le'])} ${esc(data.updated || '')}`;
 
         let year = '';
@@ -64,6 +124,7 @@
             return head + row(item);
         }).join('');
 
+        refreshDownloads(root.querySelector('[data-gh-n="downloads"]'), data.releaseRepos);
     }
 
     /* Month names above the calendar image, in the page's language. The image
