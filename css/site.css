@@ -727,7 +727,7 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
     .gh__stat { padding: 0.75rem 0.9rem; border-bottom: 0 !important; border-right: 1px solid var(--line); }
     .gh__stat:last-child { border-right: 0; }
     .gh__num { font-size: 1.5rem; }
-    .gh__note { display: none; }
+    .gh__note { padding: 0.65rem 0.9rem; font-size: 0.72rem; }
     .gh__row { grid-template-columns: 3.6rem 16px minmax(0, 1fr); }
     .gh__row::before { left: calc(3.6rem + 0.7rem + 7px); }
     .gh-kind, .gh-repo { display: none; }
