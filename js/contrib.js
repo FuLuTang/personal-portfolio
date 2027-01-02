@@ -2,12 +2,15 @@
    footnote, and the activity log from data/contributions.json (refreshed daily
    by .github/workflows/contributions.yml). Release download counts are also
    refreshed silently from GitHub's public REST API (with a 10-minute
-   localStorage cache and graceful fallback to the JSON snapshot). */
+   localStorage cache and graceful fallback to the JSON snapshot). Repository
+   star counts are fetched in the browser when the timeline renders. */
 (() => {
     'use strict';
 
     const DL_CACHE_KEY = 'gh_dl_cache_v1';
     const DL_CACHE_TTL = 10 * 60 * 1000;
+    const STAR_CACHE_KEY = 'gh_star_cache_v1';
+    const STAR_CACHE_TTL = 10 * 60 * 1000;
 
     const tri = ([en, zh, fr]) =>
         `<span class="lang-en">${en}</span><span class="lang-cn">${zh}</span><span class="lang-fr">${fr}</span>`;
@@ -36,11 +39,15 @@
 
     function row(item) {
         const key = stateOf(item) in ICON ? stateOf(item) : 'open';
+        const stars = item.stars !== undefined && item.stars !== null && Number.isFinite(Number(item.stars))
+            ? Math.max(0, Number(item.stars)) : null;
+        const starText = stars === null ? '–' : stars.toLocaleString('en-US');
+        const starLabel = `<span class="gh-stars" data-gh-stars-for="${esc(item.repo)}" title="${starText} stars" aria-label="${starText} stars">★ ${starText}</span>`;
         return `<div class="gh__row">
             <time class="gh-date" datetime="${esc(item.created)}">${date(item.created)}</time>
             <svg class="gh-ico gh-ico--${key}" viewBox="0 0 16 16" role="img" aria-label="${STATE[key]}"><title>${STATE[key]}</title><path d="${ICON[key]}"/></svg>
             <span class="gh-kind gh-kind--${item.kind}">${item.kind === 'pr' ? 'PR' : 'Issue'}</span>
-            <a class="gh-repo" href="https://github.com/${esc(item.repo)}" target="_blank" rel="noopener noreferrer">${esc(item.repo)}</a>
+            <span class="gh-repo-wrap"><a class="gh-repo" href="https://github.com/${esc(item.repo)}" target="_blank" rel="noopener noreferrer">${esc(item.repo)}</a>${starLabel}</span>
             <a class="gh-title" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="${esc(item.title)}">${esc(item.title)}</a>
         </div>`;
     }
@@ -74,6 +81,48 @@
                 localStorage.setItem(DL_CACHE_KEY, JSON.stringify({ ts: Date.now(), reposKey, total }));
             } catch { /* ignore storage errors */ }
         }).catch(() => { /* keep snapshot count silently */ });
+    }
+
+    function applyStarCount(el, total) {
+        const text = total.toLocaleString('en-US');
+        el.textContent = `★ ${text}`;
+        el.title = `${text} stars`;
+        el.setAttribute('aria-label', `${text} stars`);
+    }
+
+    function refreshStars(root, repos) {
+        if (!root || !Array.isArray(repos) || !repos.length || !window.fetch) return;
+        const labels = [...root.querySelectorAll('[data-gh-stars-for]')];
+        const update = (repo, total) => labels
+            .filter((el) => el.dataset.ghStarsFor === repo)
+            .forEach((el) => applyStarCount(el, total));
+        const reposKey = repos.join(',');
+        try {
+            const cached = JSON.parse(localStorage.getItem(STAR_CACHE_KEY) || 'null');
+            if (cached && cached.reposKey === reposKey && typeof cached.counts === 'object' && Date.now() - cached.ts < STAR_CACHE_TTL) {
+                Object.entries(cached.counts).forEach(([repo, total]) => update(repo, total));
+                return;
+            }
+        } catch { /* ignore storage errors */ }
+
+        Promise.all(repos.map((repo) =>
+            fetch(`https://api.github.com/repos/${repo}`, {
+                headers: { Accept: 'application/vnd.github+json' },
+            }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+                .then(({ stargazers_count: total }) => {
+                    if (!Number.isInteger(total)) return null;
+                    update(repo, total);
+                    return [repo, total];
+                })
+                .catch(() => null)
+        )).then((results) => {
+            const entries = results.filter(Boolean);
+            const counts = Object.fromEntries(entries);
+            if (entries.length !== repos.length) return;
+            try {
+                localStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ ts: Date.now(), reposKey, counts }));
+            } catch { /* ignore storage errors */ }
+        }).catch(() => { /* keep snapshot counts silently */ });
     }
 
     function render(root, data) {
@@ -124,6 +173,7 @@
         }).join('');
 
         refreshDownloads(root.querySelector('[data-gh-n="downloads"]'), data.releaseRepos);
+        refreshStars(root, [...new Set(all.map((item) => item.repo).filter(Boolean))]);
     }
 
     /* Month names above the calendar image, in the page's language. The image

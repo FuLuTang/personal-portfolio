@@ -721,7 +721,9 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
 .gh-kind { justify-self: start; padding: 0.08rem 0.42rem; border-radius: 5px; font-family: var(--mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap; }
 .gh-kind--pr { background: var(--pr-wash); color: var(--pr); }
 .gh-kind--issue { background: var(--is-wash); color: var(--is); }
-.gh-repo { font-size: 0.76rem; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gh-repo-wrap { display: flex; align-items: center; gap: 0.38rem; min-width: 0; }
+.gh-repo { min-width: 0; flex: 0 1 auto; font-size: 0.76rem; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gh-stars { flex: none; padding: 0.12rem 0.38rem; border-radius: 999px; background: var(--line); color: var(--ink-2); font-family: var(--mono); font-size: 0.59rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .gh-title { font-size: 0.84rem; font-weight: 600; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gh-repo:hover, .gh-title:hover { color: var(--accent); text-decoration: underline; }
 @media (max-width: 760px) {
@@ -736,7 +738,7 @@ html:not(.js) .bar__name { opacity: 1; pointer-events: auto; }
     .gh__note, .gh__upd { display: none; }
     .gh__row { grid-template-columns: 3.6rem 16px minmax(0, 1fr); }
     .gh__row::before { left: calc(3.6rem + 0.7rem + 7px); }
-    .gh-kind, .gh-repo { display: none; }
+    .gh-kind, .gh-repo-wrap { display: none; }
     .gh__months > span:nth-child(2n) { display: none; }   /* every other month, or the names collide */
 }
 
