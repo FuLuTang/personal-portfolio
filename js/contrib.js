@@ -42,12 +42,12 @@
         const stars = item.stars !== undefined && item.stars !== null && Number.isFinite(Number(item.stars))
             ? Math.max(0, Number(item.stars)) : null;
         const starText = stars === null ? '–' : stars.toLocaleString('en-US');
-        const starLabel = `<span class="gh-stars" data-gh-stars-for="${esc(item.repo)}" title="${starText} stars" aria-label="${starText} stars">★ ${starText}</span>`;
+        const starLabel = `<span class="gh-stars" data-gh-stars-for="${esc(item.repo)}" title="${starText} stars" aria-label="${starText} stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3L.8 7.7l6.4-.9Z"/></svg><span>${starText}</span></span>`;
         return `<div class="gh__row">
             <time class="gh-date" datetime="${esc(item.created)}">${date(item.created)}</time>
             <svg class="gh-ico gh-ico--${key}" viewBox="0 0 16 16" role="img" aria-label="${STATE[key]}"><title>${STATE[key]}</title><path d="${ICON[key]}"/></svg>
             <span class="gh-kind gh-kind--${item.kind}">${item.kind === 'pr' ? 'PR' : 'Issue'}</span>
-            <span class="gh-repo-wrap"><a class="gh-repo" href="https://github.com/${esc(item.repo)}" target="_blank" rel="noopener noreferrer">${esc(item.repo)}</a>${starLabel}</span>
+            <span class="gh-repo-wrap"><a class="gh-repo" title="${esc(item.repo)}" aria-label="${esc(item.repo)}" href="https://github.com/${esc(item.repo)}" target="_blank" rel="noopener noreferrer">${esc(item.repo)}</a>${starLabel}</span>
             <a class="gh-title" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="${esc(item.title)}">${esc(item.title)}</a>
         </div>`;
     }
@@ -83,9 +83,47 @@
         }).catch(() => { /* keep snapshot count silently */ });
     }
 
+    function fitRepos(root) {
+        const links = [...root.querySelectorAll('.gh-repo')];
+        if (!links.length || !window.ResizeObserver) return;
+        const ctx = document.createElement('canvas').getContext('2d');
+        if (!ctx) return;
+        const shorten = (text, n) => n >= text.length ? text :
+            `${text.slice(0, Math.ceil(n / 2))}…${text.slice(-Math.floor(n / 2))}`;
+        function fit(link, width) {
+            if (!width) return;
+            const [owner, repo] = link.title.split('/');
+            if (!repo) return;
+            let a = owner.length, b = repo.length;
+            let label = link.title;
+            // Spend the available pixels on the repository before the owner.
+            while (ctx.measureText(label).width > width - 1) {
+                if (a > 3) a = a === owner.length ? a - 2 : a - 1;
+                else if (b > 3) b = b === repo.length ? b - 2 : b - 1;
+                else break;
+                label = `${shorten(owner, a)}/${shorten(repo, b)}`;
+            }
+            if (link.textContent !== label) link.textContent = label;
+        }
+        function setFont() {
+            const s = getComputedStyle(links[0]);
+            ctx.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+        }
+        const observer = new ResizeObserver(entries => {
+            setFont();
+            entries.forEach(({ target, contentRect }) => fit(target, contentRect.width));
+        });
+        links.forEach(link => observer.observe(link));
+        document.fonts?.ready.then(() => {
+            setFont();
+            const widths = links.map(link => link.getBoundingClientRect().width);
+            links.forEach((link, i) => fit(link, widths[i]));
+        });
+    }
+
     function applyStarCount(el, total) {
         const text = total.toLocaleString('en-US');
-        el.textContent = `★ ${text}`;
+        el.lastElementChild.textContent = text;
         el.title = `${text} stars`;
         el.setAttribute('aria-label', `${text} stars`);
     }
@@ -172,6 +210,7 @@
             return head + row(item);
         }).join('');
 
+        fitRepos(root);
         refreshDownloads(root.querySelector('[data-gh-n="downloads"]'), data.releaseRepos);
         refreshStars(root, [...new Set(all.map((item) => item.repo).filter(Boolean))]);
     }
